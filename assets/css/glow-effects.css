@@ -1,56 +1,25 @@
 /* ==========================================================================
-   MB ACCESSORIES — Refined Card Borders & Subtle Interactions
-   Replaces heavy neon glow effects with elegant, premium styling.
-   Light theme: soft warm borders, gentle shadows.
-   Dark theme: muted charcoal borders, no neon.
+   MB ACCESSORIES — Architectural Card Frames & Subtle Elevation
+   Zero neon rings, zero rotating beams, zero distracting color borders.
+   Clean hairline precision across both Light & Dark themes.
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   Design Tokens — Border Colors Per Accent
-   -------------------------------------------------------------------------- */
 :root {
-    /* Base border for cards (very subtle) */
-    --card-border: rgba(44, 44, 44, 0.09);
-    --card-border-hover: rgba(59, 111, 212, 0.20);
-    --card-shadow: 0 2px 8px -2px rgba(44, 44, 44, 0.08), 0 1px 3px -1px rgba(44, 44, 44, 0.05);
-    --card-shadow-hover: 0 8px 24px -4px rgba(44, 44, 44, 0.12), 0 2px 8px -2px rgba(44, 44, 44, 0.06);
-
-    /* Accent variants for themed cards */
-    --card-border-cyan: rgba(14, 165, 160, 0.14);
-    --card-border-cyan-hover: rgba(14, 165, 160, 0.28);
-
-    --card-border-emerald: rgba(34, 168, 107, 0.14);
-    --card-border-emerald-hover: rgba(34, 168, 107, 0.28);
-
-    --card-border-amber: rgba(212, 134, 10, 0.14);
-    --card-border-amber-hover: rgba(212, 134, 10, 0.28);
-
-    --card-border-indigo: rgba(79, 82, 200, 0.14);
-    --card-border-indigo-hover: rgba(79, 82, 200, 0.28);
+    --card-border: #E2DED5;
+    --card-border-hover: rgba(36, 71, 178, 0.32);
+    --card-shadow: 0 1px 3px rgba(20, 22, 26, 0.04), 0 4px 14px -4px rgba(20, 22, 26, 0.05);
+    --card-shadow-hover: 0 12px 28px -6px rgba(20, 22, 26, 0.11), 0 4px 10px -4px rgba(20, 22, 26, 0.05);
 }
 
 html.dark {
-    --card-border: rgba(255, 255, 255, 0.07);
-    --card-border-hover: rgba(90, 138, 220, 0.22);
-    --card-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.30), 0 1px 3px -1px rgba(0, 0, 0, 0.18);
-    --card-shadow-hover: 0 8px 24px -4px rgba(0, 0, 0, 0.45), 0 2px 8px -2px rgba(0, 0, 0, 0.22);
-
-    --card-border-cyan: rgba(42, 184, 178, 0.16);
-    --card-border-cyan-hover: rgba(42, 184, 178, 0.28);
-
-    --card-border-emerald: rgba(45, 184, 122, 0.16);
-    --card-border-emerald-hover: rgba(45, 184, 122, 0.28);
-
-    --card-border-amber: rgba(220, 150, 20, 0.16);
-    --card-border-amber-hover: rgba(220, 150, 20, 0.28);
-
-    --card-border-indigo: rgba(100, 108, 230, 0.16);
-    --card-border-indigo-hover: rgba(100, 108, 230, 0.28);
+    --card-border: rgba(255, 255, 255, 0.085);
+    --card-border-hover: rgba(108, 146, 244, 0.38);
+    --card-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.18);
+    --card-shadow-hover: 0 14px 32px -8px rgba(0, 0, 0, 0.52), 0 4px 10px -4px rgba(0, 0, 0, 0.26);
 }
 
 /* --------------------------------------------------------------------------
-   Core Card Styling — Replaces glow-card engine
-   Clean, polished cards with subtle borders and no rotating beams
+   Core Architectural Card Frame
    -------------------------------------------------------------------------- */
 .glow-card,
 .product-card,
@@ -59,40 +28,38 @@ html.dark {
 .pillar-card {
     position: relative;
     isolation: isolate;
+    border-width: 1px;
+    border-style: solid;
     border-color: var(--card-border) !important;
     box-shadow: var(--card-shadow);
-    transition: box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    /* No pseudo-element beams */
+    transition: box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.22s ease,
+                background-color 0.22s ease;
     overflow: hidden;
 }
 
-/* Remove the previous rotating beam (::before) completely */
 .glow-card::before,
 .product-card::before,
 .category-card::before,
 .review-card::before,
-.pillar-card::before {
-    display: none !important;
-    content: none !important;
-    animation: none !important;
-}
-
-/* Remove shimmer sweep (::after) on most cards */
+.pillar-card::before,
 .glow-card::after,
 .product-card::after,
 .category-card::after,
 .review-card::after,
-.pillar-card::after {
+.pillar-card::after,
+.glow-card-featured::before,
+.glow-card-featured::after,
+.glow-card-subtle::before,
+.trust-badge-card::before,
+.faq-card::before,
+.whatsapp-float::after {
     display: none !important;
     content: none !important;
     animation: none !important;
 }
 
-/* --------------------------------------------------------------------------
-   Hover Elevation — Subtle lift + border highlight
-   -------------------------------------------------------------------------- */
 @media (hover: hover) and (pointer: fine) {
     .glow-card:hover,
     .product-card:hover,
@@ -106,33 +73,14 @@ html.dark {
 }
 
 /* --------------------------------------------------------------------------
-   Featured Card — Soft persistent border (no animation)
+   Featured & Subtle Frames (Unified Hairlines — No Rainbow Borders)
    -------------------------------------------------------------------------- */
 .glow-card-featured {
-    border-color: rgba(59, 111, 212, 0.22) !important;
-    box-shadow: 0 0 0 1px rgba(59, 111, 212, 0.12),
-                0 4px 16px -4px rgba(59, 111, 212, 0.10),
-                var(--card-shadow);
+    border-color: var(--card-border) !important;
+    box-shadow: var(--shadow-md), var(--card-shadow);
     animation: none !important;
 }
 
-.glow-card-featured::before,
-.glow-card-featured::after {
-    display: none !important;
-    content: none !important;
-    animation: none !important;
-}
-
-html.dark .glow-card-featured {
-    border-color: rgba(90, 138, 220, 0.22) !important;
-    box-shadow: 0 0 0 1px rgba(90, 138, 220, 0.12),
-                0 4px 16px -4px rgba(90, 138, 220, 0.10),
-                var(--card-shadow) !important;
-}
-
-/* --------------------------------------------------------------------------
-   Subtle Card — Trust badges, FAQ cards
-   -------------------------------------------------------------------------- */
 .glow-card-subtle,
 .trust-badge-card,
 .faq-card {
@@ -140,15 +88,7 @@ html.dark .glow-card-featured {
     isolation: isolate;
     border-color: var(--card-border) !important;
     box-shadow: var(--card-shadow);
-    transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glow-card-subtle::before,
-.trust-badge-card::before,
-.faq-card::before {
-    display: none !important;
-    content: none !important;
-    animation: none !important;
+    transition: border-color 0.22s ease, box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -157,79 +97,37 @@ html.dark .glow-card-featured {
     .faq-card:hover {
         transform: translateY(-2px);
         border-color: var(--card-border-hover) !important;
-        box-shadow: 0 4px 16px -4px rgba(44, 44, 44, 0.10);
+        box-shadow: var(--card-shadow-hover);
     }
 }
 
-/* --------------------------------------------------------------------------
-   Color Accent Variants — Soft tinted borders (no beams)
-   .glow-cyan  .glow-emerald  .glow-amber  .glow-indigo
-   -------------------------------------------------------------------------- */
-.glow-cyan {
-    border-color: var(--card-border-cyan) !important;
-}
-.glow-cyan:hover {
-    border-color: var(--card-border-cyan-hover) !important;
-}
-
-.glow-emerald {
-    border-color: var(--card-border-emerald) !important;
-}
-.glow-emerald:hover {
-    border-color: var(--card-border-emerald-hover) !important;
-}
-
-.glow-amber {
-    border-color: var(--card-border-amber) !important;
-}
-.glow-amber:hover {
-    border-color: var(--card-border-amber-hover) !important;
-}
-
+/* Neutralize multicolor borders cleanly — interior icons carry semantic tint */
+.glow-cyan,
+.glow-emerald,
+.glow-amber,
 .glow-indigo {
-    border-color: var(--card-border-indigo) !important;
-}
-.glow-indigo:hover {
-    border-color: var(--card-border-indigo-hover) !important;
+    border-color: var(--card-border) !important;
 }
 
-/* --------------------------------------------------------------------------
-   WhatsApp Float — Clean, no rotating border beam
-   -------------------------------------------------------------------------- */
+.glow-cyan:hover,
+.glow-emerald:hover,
+.glow-amber:hover,
+.glow-indigo:hover {
+    border-color: var(--card-border-hover) !important;
+}
+
 .whatsapp-float {
     overflow: visible !important;
 }
 
-.whatsapp-float::after {
-    display: none !important;
-    content: none !important;
-    animation: none !important;
-}
-
-/* --------------------------------------------------------------------------
-   Top Badge Glow — Muted
-   -------------------------------------------------------------------------- */
 .glow-badge {
-    box-shadow: 0 1px 6px rgba(59, 111, 212, 0.14);
-    border: 1px solid rgba(59, 111, 212, 0.20);
+    box-shadow: var(--shadow-xs);
 }
 
-/* --------------------------------------------------------------------------
-   Modal Content Frame — No neon ring
-   -------------------------------------------------------------------------- */
 .modal-content {
-    box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.22),
-                0 0 0 1px rgba(44, 44, 44, 0.08) !important;
+    box-shadow: var(--shadow-xl), 0 0 0 1px var(--card-border) !important;
 }
 
-html.dark .modal-content {
-    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.60),
-                0 0 0 1px rgba(255, 255, 255, 0.06) !important;
-}
-
-/* --------------------------------------------------------------------------
-   Touch Devices — Disable hover lifts
-   -------------------------------------------------------------------------- */
 @media (hover: none), (pointer: coarse) {
     .glow-card,
     .product-card,
@@ -240,9 +138,6 @@ html.dark .modal-content {
     }
 }
 
-/* --------------------------------------------------------------------------
-   Dark Mode — Card overrides
-   -------------------------------------------------------------------------- */
 html.dark .glow-card,
 html.dark .product-card,
 html.dark .category-card,
@@ -261,20 +156,6 @@ html.dark .pillar-card:hover {
     box-shadow: var(--card-shadow-hover) !important;
 }
 
-html.dark .glow-cyan { border-color: var(--card-border-cyan) !important; }
-html.dark .glow-emerald { border-color: var(--card-border-emerald) !important; }
-html.dark .glow-amber { border-color: var(--card-border-amber) !important; }
-html.dark .glow-indigo { border-color: var(--card-border-indigo) !important; }
-
-/* --------------------------------------------------------------------------
-   Stagger delays (kept for reference, no animation to delay)
-   -------------------------------------------------------------------------- */
-.product-card:nth-child(6n+1)::before,
-.category-card:nth-child(6n+1)::before { animation-delay: 0s; }
-
-/* --------------------------------------------------------------------------
-   Accessibility: prefers-reduced-motion
-   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
     .glow-card, .glow-card-featured, .glow-card-subtle,
     .product-card, .category-card, .review-card, .pillar-card,
@@ -282,5 +163,4 @@ html.dark .glow-indigo { border-color: var(--card-border-indigo) !important; }
         animation: none !important;
         transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
     }
-    .glow-card-featured { animation: none !important; }
 }

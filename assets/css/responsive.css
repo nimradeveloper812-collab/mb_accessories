@@ -56,23 +56,31 @@ img, video, iframe, svg {
     display: block;
 }
 
-/* Touch targets: minimum 44px */
+/* Touch targets: minimum 44px for primary controls (never distort circular icon buttons or inline links) */
 button,
-a,
 [role="button"],
 input[type="submit"],
 input[type="button"],
-input[type="checkbox"],
-input[type="radio"],
 select {
     min-height: 44px;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Exception: inline icon-only small badges */
+a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Exception: circular icon buttons, drawer close icons, inline badges & micro controls */
 .inquiry-badge,
-nav a::after {
+nav a::after,
+button.w-8, a.w-8,
+button.w-9, a.w-9,
+button.w-10, a.w-10,
+#inquiry-drawer-close,
+#mobile-menu-close,
+#back-to-top {
     min-height: unset;
 }
 
@@ -317,10 +325,8 @@ section .lg\:col-span-5 .relative.mx-auto {
 }
 
 .trust-badge-card h4 {
-    font-size: clamp(0.75rem, 2vw, 0.875rem);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: clamp(0.8125rem, 1.8vw, 0.9rem);
+    line-height: 1.3;
 }
 
 @media (max-width: 479px) {
@@ -581,6 +587,11 @@ footer .flex.items-center.gap-4 {
     }
     
     /* Category pills in horizontal mode */
+    #catalog-categories-bar > * {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
     #catalog-categories-bar .catalog-cat-pill,
     #catalog-categories-bar .home-cat-vertical-btn {
         flex-shrink: 0 !important;
@@ -671,9 +682,9 @@ footer .flex.items-center.gap-4 {
     flex-direction: column;
 }
 
-/* Product card image: fixed height on mobile to prevent overflow */
+/* Product card image: 4:5 portrait framing showcases full packaging boxes cleanly */
 .product-card .relative.overflow-hidden {
-    aspect-ratio: 4/3;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
 }
 
@@ -681,7 +692,7 @@ footer .flex.items-center.gap-4 {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 48%;
 }
 
 /* Product card text: prevent overflow */
@@ -1036,26 +1047,26 @@ h4 { font-size: clamp(0.9375rem, 1.5vw + 0.25rem, 1.125rem); }
 }
 
 /* ==========================================================================
-   26. DARK MODE RESPONSIVE FIXES
+   26. DARK MODE RESPONSIVE FIXES (Calm Charcoal Tokens)
    ========================================================================== */
 
 html.dark section.bg-white.border-y {
-    background-color: #0b0f19 !important;
-    border-color: #1e293b !important;
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-color) !important;
 }
 
 html.dark .bg-gradient-to-r.from-blue-50.via-slate-50 {
-    background: linear-gradient(135deg, #131b2e 0%, #0f172a 100%) !important;
-    border-color: #1e293b !important;
+    background: linear-gradient(135deg, #1E222B 0%, #191C23 100%) !important;
+    border-color: var(--border-color) !important;
 }
 
 /* Contact form in dark mode */
 html.dark #contact-form input,
 html.dark #contact-form select,
 html.dark #contact-form textarea {
-    background-color: #131b2e !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
+    background-color: #161920 !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
 }
 
 /* ==========================================================================
@@ -1309,9 +1320,9 @@ html.dark #contact-form textarea {
         white-space: nowrap !important;
     }
     
-    /* Truncate long category name text */
+    /* Keep mobile/tablet horizontal category names readable without clipping */
     .catalog-cat-pill .truncate {
-        max-width: 90px;
+        max-width: 190px;
     }
 }
 
@@ -1413,28 +1424,27 @@ html.dark #contact-form textarea {
    30. OVERFLOW PREVENTION SAFETY NET
    ========================================================================== */
 
-/* Ensure no child can cause horizontal scroll */
+/* Use overflow-x: clip so position: sticky (sidebar, navbar) continues to work */
 main, section, article, aside, header, footer, nav {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
-/* Text: prevent long words from causing overflow */
-p, li, span, td, th, label, h1, h2, h3, h4, h5, h6 {
+/* Text: prevent long words from causing overflow without ugly auto-hyphens on headings */
+p, li, td, th, label {
     overflow-wrap: break-word;
     word-wrap: break-word;
-    word-break: break-word;
-    hyphens: auto;
 }
 
-/* Buttons: prevent text overflow */
+h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+}
+
+/* Buttons: keep visible badges & tooltips intact while preventing horizontal blowout */
 button, a {
-    overflow: hidden;
-    text-overflow: ellipsis;
     max-width: 100%;
 }
 
-/* Exception: flex/grid containers that need overflow */
 button.flex, a.flex, button.inline-flex, a.inline-flex {
     overflow: visible;
     max-width: none;

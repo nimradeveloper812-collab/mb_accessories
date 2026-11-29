@@ -1,0 +1,1042 @@
+/* ==========================================================================
+   MB ACCESSORIES — "Atelier Hardware" Flagship Visual System
+   Architectural refinement across ALL 6 pages in both Light & Dark Mode.
+   Zero broken hovers, zero !important color leaks, zero AI clichés.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TYPOGRAPHY & TABULAR PRECISION
+   -------------------------------------------------------------------------- */
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.022em;
+}
+
+/* Soften overly heavy AI-template font weights */
+.font-black { font-weight: 800; }
+.font-extrabold { font-weight: 700; }
+
+/* Tabular numerals for crisp price & counter alignment */
+.product-card span[class*="text-xl"],
+#quick-view-modal span[class*="text-2xl"],
+#inquiry-total-estimate,
+.inquiry-item span[class*="text-blue-600"],
+.inquiry-badge,
+.grid.grid-cols-3 > div > div[class*="text-2xl"] {
+    font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   2. LIGHT MODE — WARM ARCHITECTURAL CANVAS & HIERARCHY
+   -------------------------------------------------------------------------- */
+html:not(.dark) body {
+    background-color: #F6F5F1;
+    color: #14161A;
+}
+
+html:not(.dark) main {
+    background-color: #F6F5F1;
+}
+
+/* Editorial alternating section surfaces */
+html:not(.dark) section.bg-slate-50 {
+    background-color: #EFECE6;
+}
+
+html:not(.dark) section.bg-white {
+    background-color: #FAF9F6;
+}
+
+/* Soften harsh borders in Light Mode */
+html:not(.dark) .border-slate-200,
+html:not(.dark) .border-slate-200\/90,
+html:not(.dark) .border-slate-200\/80,
+html:not(.dark) .border-slate-200\/70 {
+    border-color: #E2DED5;
+}
+
+html:not(.dark) .border-slate-100 {
+    border-color: #ECE8E0;
+}
+
+/* Brand Sapphire Accent Refinements (scoped cleanly without breaking hover states) */
+html:not(.dark) .text-blue-600:not(.group-hover\:text-white):not(:hover) {
+    color: #2447B2;
+}
+
+html:not(.dark) .text-blue-700 {
+    color: #1C3991;
+}
+
+html:not(.dark) .bg-blue-50 {
+    background-color: #EEF2FB;
+}
+
+html:not(.dark) .border-blue-100,
+html:not(.dark) .border-blue-200 {
+    border-color: #D5DDF2;
+}
+
+/* Architectural Sapphire Primary Buttons */
+html:not(.dark) a.bg-blue-600,
+html:not(.dark) button.bg-blue-600 {
+    background-color: #2447B2;
+    box-shadow: 0 2px 8px -2px rgba(36, 71, 178, 0.28);
+}
+
+html:not(.dark) a.bg-blue-600:hover,
+html:not(.dark) button.bg-blue-600:hover {
+    background-color: #1C3991;
+    box-shadow: 0 8px 20px -4px rgba(36, 71, 178, 0.34);
+}
+
+/* Studio Emerald WhatsApp Buttons */
+a.bg-emerald-600,
+button.bg-emerald-600 {
+    background-color: var(--whatsapp);
+    box-shadow: 0 2px 8px -2px rgba(21, 130, 78, 0.26);
+}
+
+a.bg-emerald-600:hover,
+button.bg-emerald-600:hover {
+    background-color: var(--whatsapp-hover);
+    box-shadow: 0 8px 20px -4px rgba(21, 130, 78, 0.32);
+}
+
+/* Open Full Catalogue CTA (replaces shiny blue gradient) */
+a.bg-gradient-to-r.from-blue-600.to-primary-dark {
+    background: #2447B2;
+    box-shadow: 0 4px 14px -3px rgba(36, 71, 178, 0.30);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+a.bg-gradient-to-r.from-blue-600.to-primary-dark:hover {
+    background: #1C3991;
+    box-shadow: 0 10px 26px -6px rgba(36, 71, 178, 0.38);
+}
+
+html.dark a.bg-gradient-to-r.from-blue-600.to-primary-dark {
+    background: #3B62D6;
+    box-shadow: 0 4px 16px -3px rgba(59, 98, 214, 0.36);
+}
+
+html.dark a.bg-gradient-to-r.from-blue-600.to-primary-dark:hover {
+    background: #4F75E3;
+}
+
+/* --------------------------------------------------------------------------
+   3. TOP ANNOUNCEMENT BAR
+   -------------------------------------------------------------------------- */
+body > div.bg-slate-950 {
+    background-color: #121419 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+html.dark body > div.bg-slate-950 {
+    background-color: #0D0F13 !important;
+}
+
+body > div.bg-slate-950 span.bg-blue-500\/20 {
+    background-color: rgba(108, 146, 244, 0.14) !important;
+    color: #9EB8FA !important;
+    border: 1px solid rgba(108, 146, 244, 0.22);
+    letter-spacing: 0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   4. STICKY NAVIGATION & HEADER CONTROLS
+   -------------------------------------------------------------------------- */
+header.glass-nav {
+    background: rgba(250, 249, 246, 0.90) !important;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid #E2DED5 !important;
+    box-shadow: 0 1px 0 rgba(20, 22, 26, 0.03) !important;
+}
+
+header.glass-nav.nav-scrolled {
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 4px 20px -6px rgba(20, 22, 26, 0.08) !important;
+}
+
+html.dark header.glass-nav {
+    background: rgba(22, 25, 31, 0.90) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.075) !important;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28) !important;
+}
+
+html.dark header.glass-nav.nav-scrolled {
+    background: rgba(20, 22, 26, 0.97) !important;
+    box-shadow: 0 8px 26px -6px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Desktop nav typography */
+header nav a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #464B57;
+    letter-spacing: -0.005em;
+}
+
+header nav a:hover {
+    color: #2447B2;
+}
+
+header nav a.text-blue-600 {
+    color: #2447B2;
+    font-weight: 600;
+}
+
+html.dark header nav a {
+    color: #B2B8C4;
+}
+
+html.dark header nav a:hover {
+    color: #F2F3F5 !important;
+}
+
+html.dark header nav a.text-blue-600 {
+    color: #7BA0FA !important;
+}
+
+/* Disable desktop underline animation inside Mobile Navigation Drawer */
+#mobile-menu-drawer nav a::after {
+    display: none !important;
+}
+
+#mobile-menu-drawer {
+    background-color: #15181E !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Header Circular Action Buttons (#theme-toggle-btn & #inquiry-bag-btn) */
+#theme-toggle-btn,
+#inquiry-bag-btn {
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+html:not(.dark) #theme-toggle-btn,
+html:not(.dark) #inquiry-bag-btn {
+    background-color: #F0EEE9;
+    border-color: #DFDBD2;
+    color: #363B47;
+}
+
+html:not(.dark) #theme-toggle-btn:hover,
+html:not(.dark) #inquiry-bag-btn:hover {
+    background-color: #E7E4DC;
+    border-color: #CFCAC0;
+    color: #14161A;
+}
+
+html.dark #theme-toggle-btn,
+html.dark #inquiry-bag-btn {
+    background-color: #21252E !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+html.dark #theme-toggle-btn:hover,
+html.dark #inquiry-bag-btn:hover {
+    background-color: #2A2F3A !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Inquiry badge ring matches header surface in Light & Dark Mode */
+#inquiry-bag-btn .inquiry-badge {
+    border-color: #FAF9F6 !important;
+    background-color: #2447B2;
+}
+
+html.dark #inquiry-bag-btn .inquiry-badge {
+    border-color: #16191F !important;
+    background-color: #4F75E3;
+}
+
+/* Header WhatsApp pill */
+header a.hidden.sm\:inline-flex {
+    min-height: 40px;
+    height: 40px;
+    padding: 0 16px;
+    font-weight: 600;
+}
+
+/* Header Desktop Search Input */
+html:not(.dark) #nav-search-input {
+    background-color: #F0EEE9;
+    border-color: #DFDBD2;
+    color: #14161A;
+}
+
+html:not(.dark) #nav-search-input:focus {
+    background-color: #FFFFFF;
+    border-color: #2447B2;
+    box-shadow: 0 0 0 3px rgba(36, 71, 178, 0.11);
+}
+
+/* --------------------------------------------------------------------------
+   5. HERO SECTIONS — EDITORIAL ARCHITECTURAL FINISH
+   -------------------------------------------------------------------------- */
+/* Homepage Hero */
+section.relative.bg-white.overflow-hidden {
+    background:
+        radial-gradient(rgba(20, 22, 26, 0.04) 1px, transparent 1px),
+        linear-gradient(165deg, #FBFBF8 0%, #F2EFE9 100%) !important;
+    background-size: 24px 24px, 100% 100% !important;
+    border-bottom: 1px solid #E2DED5 !important;
+}
+
+html.dark section.relative.bg-white.overflow-hidden {
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(165deg, #17191F 0%, #121418 100%) !important;
+    background-size: 24px 24px, 100% 100% !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Silence distracting blurry background circles & frantic pinging dot */
+.hero-glow {
+    opacity: 0.14 !important;
+    background: radial-gradient(circle, rgba(36, 71, 178, 0.10), transparent 70%) !important;
+}
+
+html.dark .hero-glow {
+    opacity: 0.10 !important;
+    background: radial-gradient(circle, rgba(108, 146, 244, 0.12), transparent 70%) !important;
+}
+
+section .animate-ping {
+    animation: gentleBreath 3s ease-in-out infinite !important;
+}
+
+@keyframes gentleBreath {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.92); }
+}
+
+/* Remove blurred rainbow glow behind hero showcase image */
+section .lg\:col-span-5 .blur-sm {
+    display: none !important;
+}
+
+/* Showcase image inner frame */
+html.dark section .lg\:col-span-5 .bg-slate-50 {
+    background-color: #232730 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Inner Page Hero Banners (products, categories, about, contact, faq) */
+main ~ section,
+header ~ section:not(.relative.overflow-hidden):not(.border-y) {
+    border-bottom: 1px solid var(--border-color);
+}
+
+html:not(.dark) section.bg-white.text-slate-900 {
+    background-color: #FAF9F6;
+}
+
+html.dark section.bg-white.text-slate-900 {
+    background-color: #171A20 !important;
+}
+
+/* Fix breadcrumb alignment */
+section .flex.items-center.gap-2.text-xs a {
+    min-height: unset;
+    padding-bottom: 0;
+}
+
+/* Fix "Need Recommendation?" pill button on products.html in Light & Dark Mode */
+html:not(.dark) section a.bg-slate-100.border.text-slate-800 {
+    background-color: #FFFFFF;
+    border-color: #DCD7CE;
+    color: #1A1D24;
+    box-shadow: var(--shadow-xs);
+}
+
+html:not(.dark) section a.bg-slate-100.border.text-slate-800:hover {
+    background-color: #F2F0EB;
+    border-color: #C8C3B8;
+}
+
+html.dark section a.bg-slate-100.border.text-slate-800,
+html.dark section a.dark\:bg-slate-700 {
+    background-color: #232731 !important;
+    border-color: rgba(255, 255, 255, 0.11) !important;
+    color: #E6E9F0 !important;
+}
+
+html.dark section a.bg-slate-100.border.text-slate-800:hover,
+html.dark section a.dark\:bg-slate-700:hover {
+    background-color: #2B303C !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. TRUST BAR, REVIEW CARDS, PILLARS & PROMO BANNER
+   -------------------------------------------------------------------------- */
+.trust-badge-card {
+    background-color: var(--bg-raised);
+    border-radius: 16px !important;
+}
+
+.trust-badge-card h4 {
+    white-space: normal;
+}
+
+.review-card {
+    background-color: var(--bg-raised);
+    border-radius: 18px !important;
+}
+
+/* Soft semantic icon boxes & dark mode border calibration */
+html.dark .bg-emerald-50 {
+    background-color: rgba(30, 158, 99, 0.12) !important;
+}
+html.dark .bg-amber-50 {
+    background-color: rgba(217, 146, 18, 0.12) !important;
+}
+html.dark .bg-indigo-50 {
+    background-color: rgba(129, 140, 248, 0.12) !important;
+}
+html.dark .bg-blue-100 {
+    background-color: rgba(108, 146, 244, 0.14) !important;
+}
+html.dark .bg-emerald-100 {
+    background-color: rgba(30, 158, 99, 0.14) !important;
+}
+html.dark .bg-amber-100 {
+    background-color: rgba(217, 146, 18, 0.14) !important;
+}
+html.dark .bg-indigo-100 {
+    background-color: rgba(129, 140, 248, 0.14) !important;
+}
+html.dark .bg-cyan-500\/20 {
+    background-color: rgba(108, 146, 244, 0.14) !important;
+}
+
+/* Muted Dark Mode colored borders (fixes harsh pastel borders on dark surfaces) */
+html.dark .border-blue-100,
+html.dark .border-blue-200,
+html.dark .border-blue-200\/80 {
+    border-color: rgba(108, 146, 244, 0.24) !important;
+}
+html.dark .border-emerald-100 {
+    border-color: rgba(30, 158, 99, 0.24) !important;
+}
+html.dark .border-amber-200 {
+    border-color: rgba(217, 146, 18, 0.24) !important;
+}
+
+/* Readable dark mode accent inks */
+html.dark .text-emerald-600 {
+    color: #34C785 !important;
+}
+html.dark .text-amber-600,
+html.dark .text-amber-700 {
+    color: #EAB34B !important;
+}
+html.dark a.bg-white .text-emerald-600 {
+    color: #15824E !important;
+}
+
+/* Empty-state & secondary neutral bg-slate-100 buttons in Dark Mode */
+html.dark main button.bg-slate-100 {
+    background-color: #262B35 !important;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #D8DCE6 !important;
+}
+html.dark main button.bg-slate-100:hover {
+    background-color: #2F3542 !important;
+    color: #FFFFFF !important;
+}
+
+/* Dark Mode Map "Open in Google Maps" overlay card (bg-white/95 contrast fix) */
+html.dark #store-map .bg-white\/95 {
+    background-color: rgba(24, 27, 34, 0.94) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #F2F3F5 !important;
+}
+
+/* Promo Banner (index.html) */
+html:not(.dark) .bg-gradient-to-r.from-blue-50.via-slate-50 {
+    background: linear-gradient(135deg, #F1F4FA 0%, #FFFFFF 55%, #F4F1EA 100%);
+    border-color: #D7DDF0;
+    box-shadow: var(--shadow-sm);
+}
+
+html:not(.dark) .bg-gradient-to-r.from-blue-50.via-slate-50 .blur-3xl {
+    opacity: 0.22;
+}
+
+html.dark .bg-gradient-to-r.from-blue-50.via-slate-50 {
+    background: linear-gradient(135deg, #1E232D 0%, #181B22 100%) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+html.dark .bg-gradient-to-r.from-blue-50.via-slate-50 .blur-3xl {
+    opacity: 0.06;
+}
+
+html.dark .bg-gradient-to-r.from-blue-50.via-slate-50 a.bg-white {
+    background-color: #252A34 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #EAECEF !important;
+}
+
+html.dark .bg-gradient-to-r.from-blue-50.via-slate-50 a.bg-white:hover {
+    background-color: #2E3440 !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. CATEGORY CARDS (index.html & categories.html)
+   -------------------------------------------------------------------------- */
+.category-card {
+    border-radius: 18px !important;
+    background-color: var(--bg-raised);
+}
+
+/* Refined dark cinematic scrim over category cover photo */
+.category-card .bg-gradient-to-t {
+    background: linear-gradient(
+        to top,
+        rgba(14, 16, 21, 0.92) 0%,
+        rgba(14, 16, 21, 0.44) 55%,
+        rgba(14, 16, 21, 0.08) 100%
+    ) !important;
+}
+
+/* Refined top-left frosted category icon box */
+.category-card .bg-blue-600\/90,
+.category-card .bg-blue-600.backdrop-blur-md {
+    background-color: rgba(36, 71, 178, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Replace harsh cyan tint on category headings with serene pearl-blue */
+.category-card .text-cyan-400 {
+    color: #B4C8FC !important;
+}
+.category-card:hover .group-hover\:text-cyan-300 {
+    color: #DCE6FF !important;
+}
+
+/* Categories.html card bottom CTA button */
+.category-card a.bg-slate-900 {
+    background-color: #161922;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.category-card:hover a.bg-slate-900 {
+    background-color: #2447B2;
+}
+
+html.dark .category-card a.bg-slate-900 {
+    background-color: #252A34 !important;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: #F2F3F5 !important;
+}
+
+html.dark .category-card:hover a.bg-slate-900 {
+    background-color: #3D62D6 !important;
+    border-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   8. PRODUCTS CATALOG SIDEBAR & TOOLBAR (products.html)
+   -------------------------------------------------------------------------- */
+/* Sidebar Card */
+.lg\:col-span-4.bg-white.rounded-3xl {
+    border-radius: 20px !important;
+    background-color: var(--bg-raised);
+}
+
+/* Inactive Category Pill (Light Mode) */
+html:not(.dark) .catalog-cat-pill:not(.bg-blue-600),
+html:not(.dark) .home-cat-vertical-btn:not(.bg-blue-600) {
+    background-color: #F7F6F3;
+    border-color: #E4E0D8;
+    color: #333845;
+    border-radius: 12px;
+}
+
+html:not(.dark) .catalog-cat-pill:not(.bg-blue-600):hover,
+html:not(.dark) .home-cat-vertical-btn:not(.bg-blue-600):hover {
+    background-color: #EEF2FB;
+    border-color: #C7D3F0;
+    color: #2447B2;
+}
+
+html:not(.dark) .catalog-cat-pill:not(.bg-blue-600) .w-8,
+html:not(.dark) .home-cat-vertical-btn:not(.bg-blue-600) .w-10 {
+    background-color: #FFFFFF;
+    border-color: #E2DED5;
+    color: #2447B2;
+}
+
+/* Preserve hover icon inversion without !important bugs! */
+.catalog-cat-pill.group:hover:not(.bg-blue-600) .w-8,
+.home-cat-vertical-btn.group:hover:not(.bg-blue-600) .w-10 {
+    background-color: #2447B2 !important;
+    border-color: #2447B2 !important;
+    color: #FFFFFF !important;
+}
+
+html.dark .catalog-cat-pill.group:hover:not(.bg-blue-600) .w-8,
+html.dark .home-cat-vertical-btn.group:hover:not(.bg-blue-600) .w-10 {
+    background-color: #4F75E3 !important;
+    border-color: #4F75E3 !important;
+    color: #FFFFFF !important;
+}
+
+/* Active Category Pill (Light & Dark) */
+.catalog-cat-pill.bg-blue-600,
+.home-cat-vertical-btn.bg-blue-600 {
+    background-color: #2447B2 !important;
+    color: #FFFFFF !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px -4px rgba(36, 71, 178, 0.36) !important;
+}
+
+html.dark .catalog-cat-pill.bg-blue-600,
+html.dark .home-cat-vertical-btn.bg-blue-600 {
+    background-color: #385ED0 !important;
+    box-shadow: 0 4px 16px -4px rgba(56, 94, 208, 0.42) !important;
+}
+
+/* Active category icon box & badge inside active pill */
+.catalog-cat-pill.bg-blue-600 .w-8,
+.home-cat-vertical-btn.bg-blue-600 .w-10,
+.catalog-cat-pill.bg-blue-600 > span,
+.catalog-cat-pill.bg-blue-600 .flex > span.rounded-full,
+.home-cat-vertical-btn.bg-blue-600 > span {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+}
+
+/* Toolbar & Inputs on Products Page */
+.lg\:col-span-8 > .bg-white.rounded-3xl {
+    border-radius: 18px !important;
+    background-color: var(--bg-raised);
+}
+
+html:not(.dark) #catalog-search-input,
+html:not(.dark) #catalog-sort-select {
+    background-color: #F7F6F3;
+    border-color: #DFDBD2;
+    color: #14161A;
+    border-radius: 10px;
+}
+
+html:not(.dark) #catalog-search-input:focus,
+html:not(.dark) #catalog-sort-select:focus {
+    background-color: #FFFFFF;
+    border-color: #2447B2;
+    box-shadow: 0 0 0 3px rgba(36, 71, 178, 0.11);
+}
+
+html:not(.dark) #reset-filters-btn {
+    background-color: #F0EEE9;
+    border: 1px solid #DFDBD2;
+    border-radius: 10px;
+    color: #3D424E;
+}
+
+html:not(.dark) #reset-filters-btn:hover {
+    background-color: #E6E3DB;
+    color: #14161A;
+}
+
+html.dark #reset-filters-btn {
+    background-color: #252A34 !important;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    color: #C4C9D4 !important;
+}
+
+html.dark #reset-filters-btn:hover {
+    background-color: #2E3441 !important;
+    color: #FFFFFF !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. PRODUCT CARDS — GALLERY-GRADE HARDWARE PRESENTATION
+   -------------------------------------------------------------------------- */
+.product-card {
+    border-radius: 16px !important;
+    background-color: var(--bg-raised);
+}
+
+/* Product Image Stage (gallery matte well) */
+.product-card > .relative.bg-slate-100 {
+    padding: 12px !important;
+    border-bottom: 1px solid var(--border-light);
+}
+
+html:not(.dark) .product-card > .relative.bg-slate-100 {
+    background-color: #F3F1EC !important;
+}
+
+html.dark .product-card > .relative.bg-slate-100 {
+    background-color: #242831 !important;
+}
+
+/* Framed Product Image inside stage */
+.product-card > .relative.bg-slate-100 > img {
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Floating Quick Action Circular Buttons (Eye + Inquiry List) */
+.product-card .w-9.h-9.rounded-full {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+}
+
+html:not(.dark) .product-card .w-9.h-9.rounded-full:not(.bg-amber-500) {
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #252A34;
+    border: 1px solid rgba(20, 22, 26, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+html.dark .product-card .w-9.h-9.rounded-full:not(.bg-amber-500) {
+    background-color: rgba(24, 27, 34, 0.90) !important;
+    color: #E2E6EE !important;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Clean hover overrides for quick action circles */
+.product-card .w-9.h-9.rounded-full[title="Quick View"]:hover {
+    background-color: #2447B2 !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+}
+
+.product-card .w-9.h-9.rounded-full[title*="Inquiry"]:hover,
+.product-card .w-9.h-9.rounded-full.bg-amber-500 {
+    background-color: #D97706 !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+}
+
+/* Show quick actions subtly on touch devices where hover is unavailable */
+@media (hover: none), (pointer: coarse) {
+    .product-card .opacity-0.group-hover\:opacity-100 {
+        opacity: 0.94 !important;
+        transform: translateX(0) !important;
+    }
+}
+
+/* Badge custom refinements */
+.product-card .badge-custom.bg-blue-600 {
+    background-color: #1F3F9E !important;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.product-card .badge-custom.bg-emerald-500 {
+    background-color: #15824E !important;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Consistent 2-line title height so card prices line up cleanly in a grid */
+.product-card h3 {
+    font-size: 0.975rem !important;
+    font-weight: 600 !important;
+    line-height: 1.38 !important;
+    min-height: 2.75em;
+}
+
+/* Product Card Price Typography */
+.product-card span.text-xl {
+    font-family: var(--font-heading);
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+}
+
+/* Product Card Action Row */
+.product-card .grid.grid-cols-5 > a,
+.product-card .grid.grid-cols-5 > button {
+    min-height: 40px !important;
+    border-radius: 10px !important;
+}
+
+html:not(.dark) .product-card .grid.grid-cols-5 > button.bg-slate-100 {
+    background-color: #F2F0EB;
+    border: 1px solid #E2DED5;
+    color: #363B47;
+}
+
+html:not(.dark) .product-card .grid.grid-cols-5 > button.bg-slate-100:hover {
+    background-color: #2447B2;
+    border-color: #2447B2;
+    color: #FFFFFF;
+}
+
+html.dark .product-card .grid.grid-cols-5 > button.bg-slate-100 {
+    background-color: #262B35 !important;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #D2D6E0 !important;
+}
+
+html.dark .product-card .grid.grid-cols-5 > button.bg-slate-100:hover {
+    background-color: #3B62D6 !important;
+    border-color: transparent;
+    color: #FFFFFF !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. QUICK VIEW MODAL & INQUIRY DRAWER
+   -------------------------------------------------------------------------- */
+#quick-view-modal .modal-content {
+    background-color: var(--bg-raised) !important;
+    border-radius: 20px !important;
+}
+
+html:not(.dark) #quick-view-modal .md\:w-1\/2.bg-slate-100 {
+    background-color: #F3F1EC;
+}
+
+html.dark #quick-view-modal .md\:w-1\/2.bg-slate-100 {
+    background-color: #232730 !important;
+}
+
+#quick-view-modal button[title*="Close Modal"] {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+}
+
+html.dark #quick-view-modal button[title*="Close Modal"] {
+    background-color: #2A2F3A !important;
+    color: #E2E6EE !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html.dark #quick-view-modal button[title*="Close Modal"]:hover {
+    background-color: #353C4A !important;
+}
+
+html.dark #quick-view-modal #modal-inquiry-btn:not(.bg-amber-500) {
+    background-color: #262B35 !important;
+    border-color: rgba(255, 255, 255, 0.11) !important;
+    color: #E2E6EE !important;
+}
+
+/* Inquiry Drawer */
+#inquiry-drawer {
+    background-color: var(--bg-raised);
+}
+
+html:not(.dark) #inquiry-drawer > div:first-child {
+    background-color: #14161A;
+}
+
+html.dark #inquiry-drawer > div:first-child {
+    background-color: #111317 !important;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html:not(.dark) #inquiry-drawer > div:last-child {
+    background-color: #F6F5F1;
+    border-top-color: #E2DED5;
+}
+
+.inquiry-item button[title="Remove"] {
+    width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. ABOUT, CONTACT & FAQ PAGES — POLISH & DARK CONTRAST FIXES
+   -------------------------------------------------------------------------- */
+/* FAQ cards rounded polish */
+main .bg-white.rounded-3xl {
+    border-radius: 20px !important;
+    background-color: var(--bg-raised);
+}
+
+/* FAQ Bottom Support Banner (eliminates harsh cyan gradient & fixes Dark Mode white button) */
+main .bg-gradient-to-r.from-blue-600.to-cyan-600 {
+    background: linear-gradient(135deg, #1A3380 0%, #2447B2 100%) !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html.dark main .bg-gradient-to-r.from-blue-600.to-cyan-600 {
+    background: linear-gradient(135deg, #1E2538 0%, #263352 100%) !important;
+    border: 1px solid rgba(108, 146, 244, 0.25);
+}
+
+/* Keep FAQ CTA button crisp white with deep indigo text even inside html.dark */
+main .bg-gradient-to-r.from-blue-600.to-cyan-600 a.bg-white {
+    background-color: #FFFFFF !important;
+    color: #162964 !important;
+    border-radius: 12px !important;
+}
+
+main .bg-gradient-to-r.from-blue-600.to-cyan-600 a.bg-white:hover {
+    background-color: #F0F4FF !important;
+}
+
+/* About Page Metric Boxes (10,000+ & 100%) */
+html.dark .bg-blue-50 h4.text-blue-900 {
+    color: #9EB8FA !important;
+}
+html.dark .bg-emerald-50 h4.text-emerald-900 {
+    color: #6EE7B7 !important;
+}
+
+/* About Page Store Display Plaque */
+.from-slate-900.via-blue-950.to-slate-900 {
+    background: linear-gradient(145deg, #11141B 0%, #192236 55%, #11141B 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Contact Page Form & Map Fixes */
+#contact-form input,
+#contact-form select,
+#contact-form textarea {
+    border-radius: 10px !important;
+}
+
+html:not(.dark) #contact-form input,
+html:not(.dark) #contact-form select,
+html:not(.dark) #contact-form textarea {
+    background-color: #F7F6F3;
+    border-color: #DFDBD2;
+    color: #14161A;
+}
+
+html:not(.dark) #contact-form input:focus,
+html:not(.dark) #contact-form select:focus,
+html:not(.dark) #contact-form textarea:focus {
+    background-color: #FFFFFF;
+    border-color: #2447B2;
+    box-shadow: 0 0 0 3px rgba(36, 71, 178, 0.11);
+}
+
+/* Calm map pin (stop tacky frantic bounce) */
+#store-map .animate-bounce {
+    animation: none !important;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+#store-map .group:hover .animate-bounce {
+    transform: translateY(-3px);
+}
+
+/* Ensure Contact Page "Call Store Direct" & "Open Map Location" buttons adapt cleanly */
+html:not(.dark) a.bg-slate-900 {
+    background-color: #161922;
+}
+html:not(.dark) a.bg-slate-900:hover {
+    background-color: #2447B2;
+}
+html.dark main a.bg-slate-900 {
+    background-color: #262B35 !important;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: #F2F3F5 !important;
+}
+html.dark main a.bg-slate-900:hover {
+    background-color: #3B62D6 !important;
+    border-color: transparent;
+}
+
+a.bg-amber-500 {
+    background-color: #B86F0A;
+}
+a.bg-amber-500:hover {
+    background-color: #9A5B06;
+}
+
+/* --------------------------------------------------------------------------
+   12. FOOTER — ARCHITECTURAL ANCHOR
+   -------------------------------------------------------------------------- */
+footer.bg-slate-950 {
+    background-color: #101216 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+html.dark footer.bg-slate-950 {
+    background-color: #0C0E12 !important;
+}
+
+/* Fix footer links & circular social buttons stretched by responsive.css */
+footer a.w-9.h-9.rounded-full {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    background-color: #1D2028;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+footer li a {
+    color: #9BA3B4;
+}
+
+footer li a:hover {
+    color: #F2F3F5;
+}
+
+footer li a.text-blue-400 {
+    color: #8BA9FA;
+}
+
+/* --------------------------------------------------------------------------
+   13. FLOATING BUTTONS & TOASTS
+   -------------------------------------------------------------------------- */
+.whatsapp-float {
+    background: linear-gradient(135deg, #199A5B, #137A48) !important;
+    box-shadow: 0 8px 24px -4px rgba(19, 122, 72, 0.45), 0 2px 6px rgba(0, 0, 0, 0.14) !important;
+}
+
+.whatsapp-pulse::before {
+    background: rgba(25, 154, 91, 0.24) !important;
+    animation: pulseWave 3.6s infinite cubic-bezier(0.24, 0, 0.38, 1) !important;
+}
+
+#back-to-top {
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+}
+
+.toast {
+    background: #161920 !important;
+    color: #F2F3F5 !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-left: 3px solid #6C92F4 !important;
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.35) !important;
+}

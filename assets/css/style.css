@@ -10,57 +10,57 @@
    Soft off-white backgrounds, muted blue accents, warm surfaces
    -------------------------------------------------------------------------- */
 :root {
-    /* Primary Accent — muted, soft blue */
-    --primary: #3b6fd4;
-    --primary-hover: #2d5bbf;
-    --primary-active: #2450a8;
-    --primary-light: #f0f4ff;
-    --primary-muted: rgba(59, 111, 212, 0.10);
+    /* Primary Accent — Architectural Sapphire */
+    --primary: #2447B2;
+    --primary-hover: #1C3991;
+    --primary-active: #162E75;
+    --primary-light: #EEF2FB;
+    --primary-muted: rgba(36, 71, 178, 0.11);
 
-    /* Secondary — soft teal */
-    --secondary: #0ea5a0;
-    --secondary-hover: #0c8f8a;
-    --secondary-light: #f0fafa;
+    /* Secondary — Muted Slate Teal */
+    --secondary: #0F766E;
+    --secondary-hover: #0C5F59;
+    --secondary-light: #EFF8F7;
 
-    /* Accent — warm amber, used sparingly */
-    --accent: #d4860a;
-    --accent-hover: #b8720a;
+    /* Accent — Warm Studio Gold (ratings & subtle callouts only) */
+    --accent: #C98109;
+    --accent-hover: #A86A06;
 
-    /* WhatsApp — soft natural green */
-    --whatsapp: #22a86b;
-    --whatsapp-hover: #1a9060;
-    --whatsapp-gradient: linear-gradient(135deg, #25c478, #1fa860);
+    /* WhatsApp — Studio Balanced Emerald */
+    --whatsapp: #15824E;
+    --whatsapp-hover: #116B40;
+    --whatsapp-gradient: linear-gradient(135deg, #18965A, #137847);
 
     /* ── Light Theme Surfaces ── */
-    --bg-page: #f5f4f0;          /* warm off-white */
-    --bg-surface: #fdfcfa;       /* creamy white */
-    --bg-raised: #ffffff;        /* pure white for cards */
-    --bg-subtle: #efede8;        /* light grey-beige sidebar/section */
-    --bg-muted: #e9e7e1;         /* slightly deeper muted */
+    --bg-page: #F6F5F1;          /* warm architectural limestone */
+    --bg-surface: #FAF9F6;       /* soft gallery alabaster */
+    --bg-raised: #FFFFFF;        /* crisp elevated studio cards */
+    --bg-subtle: #EFECE6;        /* warm stone section contrast */
+    --bg-muted: #E8E4DC;         /* recessed input/tag well */
 
     /* Borders */
-    --border-color: #dedad2;
-    --border-light: #e8e5df;
-    --border-focus: #3b6fd4;
+    --border-color: #E2DED5;
+    --border-light: #ECE8E0;
+    --border-focus: #2447B2;
 
     /* Typography */
-    --text-primary: #2c2c2c;
-    --text-secondary: #595959;
-    --text-muted: #888078;
-    --text-faint: #aaa49c;
+    --text-primary: #14161A;
+    --text-secondary: #4B505B;
+    --text-muted: #6E7482;
+    --text-faint: #9298A6;
 
     /* Font families */
     --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-    /* Shadows — very soft, warm-tinted */
-    --shadow-xs: 0 1px 2px 0 rgba(44, 44, 44, 0.04);
-    --shadow-sm: 0 1px 4px 0 rgba(44, 44, 44, 0.06), 0 1px 2px -1px rgba(44, 44, 44, 0.04);
-    --shadow-md: 0 4px 10px -2px rgba(44, 44, 44, 0.08), 0 2px 4px -2px rgba(44, 44, 44, 0.05);
-    --shadow-lg: 0 10px 20px -4px rgba(44, 44, 44, 0.09), 0 4px 8px -4px rgba(44, 44, 44, 0.05);
-    --shadow-xl: 0 20px 30px -6px rgba(44, 44, 44, 0.10), 0 8px 12px -6px rgba(44, 44, 44, 0.06);
-    --shadow-card: 0 2px 8px -1px rgba(44, 44, 44, 0.07), 0 1px 3px -1px rgba(44, 44, 44, 0.05);
-    --shadow-hover: 0 8px 24px -4px rgba(44, 44, 44, 0.12), 0 2px 8px -2px rgba(44, 44, 44, 0.06);
+    /* Shadows — restrained, multi-layer editorial depth */
+    --shadow-xs: 0 1px 2px 0 rgba(20, 22, 26, 0.04);
+    --shadow-sm: 0 1px 3px 0 rgba(20, 22, 26, 0.05), 0 1px 2px -1px rgba(20, 22, 26, 0.03);
+    --shadow-md: 0 4px 12px -2px rgba(20, 22, 26, 0.07), 0 2px 4px -2px rgba(20, 22, 26, 0.04);
+    --shadow-lg: 0 12px 26px -6px rgba(20, 22, 26, 0.09), 0 4px 8px -4px rgba(20, 22, 26, 0.04);
+    --shadow-xl: 0 22px 42px -10px rgba(20, 22, 26, 0.13), 0 8px 16px -6px rgba(20, 22, 26, 0.05);
+    --shadow-card: 0 1px 3px rgba(20, 22, 26, 0.04), 0 4px 14px -4px rgba(20, 22, 26, 0.05);
+    --shadow-hover: 0 10px 28px -6px rgba(20, 22, 26, 0.11), 0 4px 10px -4px rgba(20, 22, 26, 0.05);
 
     /* Motion */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -71,80 +71,80 @@
     --dur-hover: 180ms;
     --dur-input: 180ms;
     --dur-dropdown: 220ms;
-    --dur-card: 250ms;
-    --dur-modal: 300ms;
-    --dur-page: 420ms;
-    --stagger-delay: 55ms;
+    --dur-card: 260ms;
+    --dur-modal: 280ms;
+    --dur-page: 400ms;
+    --stagger-delay: 50ms;
 
     /* Legacy compat */
     --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
     --transition-base: 250ms cubic-bezier(0.16, 1, 0.3, 1);
     --transition-smooth: 350ms cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* Neutrals (kept for Tailwind overrides) */
-    --slate-50: #f8fafc;
-    --slate-100: #f1f5f9;
-    --slate-200: #e2e8f0;
-    --slate-300: #cbd5e1;
-    --slate-400: #94a3b8;
-    --slate-500: #64748b;
-    --slate-600: #475569;
-    --slate-700: #334155;
-    --slate-800: #1e293b;
-    --slate-900: #0f172a;
-    --slate-950: #020617;
+    /* Neutrals (kept for compat) */
+    --slate-50: #FAF9F6;
+    --slate-100: #F2F0EB;
+    --slate-200: #E2DED5;
+    --slate-300: #CBC6BC;
+    --slate-400: #8D94A2;
+    --slate-500: #646B78;
+    --slate-600: #4B505B;
+    --slate-700: #333842;
+    --slate-800: #1E2229;
+    --slate-900: #14161A;
+    --slate-950: #0D0F13;
 
-    /* Shadow glow (toned down) */
-    --shadow-glow-blue: 0 6px 20px -2px rgba(59, 111, 212, 0.18);
-    --shadow-glow-emerald: 0 6px 20px -2px rgba(34, 168, 107, 0.22);
+    /* Shadow glow (refined subtle depth) */
+    --shadow-glow-blue: 0 6px 20px -4px rgba(36, 71, 178, 0.20);
+    --shadow-glow-emerald: 0 6px 20px -4px rgba(21, 130, 78, 0.24);
 }
 
 /* --------------------------------------------------------------------------
    DESIGN TOKENS — Dark Mode
-   Soft charcoal backgrounds, muted accents, no neon/glowing effects
+   Obsidian charcoal backgrounds, elevated brushed graphite cards, no neon
    -------------------------------------------------------------------------- */
 html.dark {
     color-scheme: dark;
 
-    --bg-page: #1a1d23;          /* soft charcoal */
-    --bg-surface: #21252d;       /* slightly lighter surface */
-    --bg-raised: #272b35;        /* card surface */
-    --bg-subtle: #1d2028;        /* sidebar/section bg */
-    --bg-muted: #2a2f3a;         /* muted input/tag bg */
+    --bg-page: #14161A;          /* obsidian charcoal */
+    --bg-surface: #181B21;       /* hero / section band surface */
+    --bg-raised: #1E2229;        /* crisp elevated card surface */
+    --bg-subtle: #232730;        /* inner card / sidebar well */
+    --bg-muted: #262B35;         /* interactive buttons / inputs */
 
-    --border-color: #33384a;
-    --border-light: #2c3140;
-    --border-focus: #5a8adc;
+    --border-color: rgba(255, 255, 255, 0.085);
+    --border-light: rgba(255, 255, 255, 0.055);
+    --border-focus: #6C92F4;
 
-    --text-primary: #e8e8e8;
-    --text-secondary: #b0b7c4;
-    --text-muted: #7a8396;
-    --text-faint: #555c6e;
+    --text-primary: #F2F3F5;
+    --text-secondary: #B4BAC6;
+    --text-muted: #848C9C;
+    --text-faint: #626978;
 
-    --primary: #5a8adc;
-    --primary-hover: #4a7bce;
-    --primary-active: #3b6bbf;
-    --primary-light: rgba(90, 138, 220, 0.12);
-    --primary-muted: rgba(90, 138, 220, 0.08);
+    --primary: #6C92F4;
+    --primary-hover: #82A3F8;
+    --primary-active: #567BE0;
+    --primary-light: rgba(108, 146, 244, 0.12);
+    --primary-muted: rgba(108, 146, 244, 0.14);
 
-    --secondary: #2ab8b2;
-    --secondary-hover: #22a0a0;
-    --secondary-light: rgba(42, 184, 178, 0.10);
+    --secondary: #2CB5AC;
+    --secondary-hover: #249B93;
+    --secondary-light: rgba(44, 181, 172, 0.12);
 
-    --whatsapp: #2db87a;
-    --whatsapp-hover: #25a06a;
-    --whatsapp-gradient: linear-gradient(135deg, #2ec47e, #22a86b);
+    --whatsapp: #1E9E63;
+    --whatsapp-hover: #178452;
+    --whatsapp-gradient: linear-gradient(135deg, #21AC6B, #198C57);
 
-    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.18);
-    --shadow-sm: 0 1px 4px 0 rgba(0, 0, 0, 0.22), 0 1px 2px -1px rgba(0, 0, 0, 0.14);
-    --shadow-md: 0 4px 10px -2px rgba(0, 0, 0, 0.28), 0 2px 4px -2px rgba(0, 0, 0, 0.18);
-    --shadow-lg: 0 10px 20px -4px rgba(0, 0, 0, 0.35), 0 4px 8px -4px rgba(0, 0, 0, 0.20);
-    --shadow-xl: 0 20px 30px -6px rgba(0, 0, 0, 0.42), 0 8px 12px -6px rgba(0, 0, 0, 0.22);
-    --shadow-card: 0 2px 8px -1px rgba(0, 0, 0, 0.30), 0 1px 3px -1px rgba(0, 0, 0, 0.18);
-    --shadow-hover: 0 8px 24px -4px rgba(0, 0, 0, 0.45), 0 2px 8px -2px rgba(0, 0, 0, 0.22);
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.22);
+    --shadow-sm: 0 1px 4px 0 rgba(0, 0, 0, 0.28), 0 1px 2px -1px rgba(0, 0, 0, 0.18);
+    --shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.34), 0 2px 6px -2px rgba(0, 0, 0, 0.22);
+    --shadow-lg: 0 12px 28px -6px rgba(0, 0, 0, 0.44), 0 4px 10px -4px rgba(0, 0, 0, 0.24);
+    --shadow-xl: 0 24px 48px -10px rgba(0, 0, 0, 0.56), 0 8px 16px -6px rgba(0, 0, 0, 0.28);
+    --shadow-card: 0 2px 6px -1px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.18);
+    --shadow-hover: 0 14px 32px -8px rgba(0, 0, 0, 0.52), 0 4px 10px -4px rgba(0, 0, 0, 0.26);
 
-    --shadow-glow-blue: 0 6px 20px -2px rgba(90, 138, 220, 0.20);
-    --shadow-glow-emerald: 0 6px 20px -2px rgba(45, 184, 122, 0.20);
+    --shadow-glow-blue: 0 8px 24px -4px rgba(108, 146, 244, 0.22);
+    --shadow-glow-emerald: 0 8px 24px -4px rgba(30, 158, 99, 0.24);
 }
 
 /* ==========================================================================
@@ -243,14 +243,15 @@ html.dark .glass-nav.nav-scrolled {
     box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45), 0 1px 4px -1px rgba(0, 0, 0, 0.25) !important;
 }
 
-/* Nav links */
-nav a {
+/* Nav links (desktop navbar only) */
+header nav a {
     position: relative;
     padding-bottom: 3px;
+    white-space: nowrap;
     transition: color var(--dur-hover) var(--ease-out-expo);
 }
 
-nav a::after {
+header nav a::after {
     content: '';
     position: absolute;
     bottom: -1px; left: 0;
@@ -260,15 +261,15 @@ nav a::after {
     transform: scaleX(0);
     transform-origin: right;
     transition: transform var(--dur-card) var(--ease-out-expo);
-    opacity: 0.70;
+    opacity: 0.85;
 }
 
-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
-nav a.text-blue-600::after, nav a.active::after { transform: scaleX(1); transform-origin: left; }
+header nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+header nav a.text-blue-600::after, header nav a.active::after { transform: scaleX(1); transform-origin: left; }
 
-html.dark nav a { color: var(--text-secondary); }
-html.dark nav a:hover { color: var(--primary) !important; }
-html.dark nav a.text-blue-600 { color: var(--primary) !important; }
+html.dark header nav a { color: var(--text-secondary); }
+html.dark header nav a:hover { color: var(--text-primary) !important; }
+html.dark header nav a.text-blue-600 { color: var(--primary) !important; }
 
 /* Nav search */
 #nav-search-input {
@@ -812,22 +813,34 @@ html.dark h4, html.dark h5, html.dark h6 {
     color: var(--text-primary) !important;
 }
 
-html.dark .text-slate-900 { color: #e8e8e8 !important; }
-html.dark .text-slate-800 { color: #d8d8d8 !important; }
+html.dark .text-slate-900 { color: var(--text-primary) !important; }
+html.dark .text-slate-800 { color: #DFE3EB !important; }
 html.dark .text-slate-700 { color: var(--text-secondary) !important; }
 html.dark .text-slate-600 { color: var(--text-muted) !important; }
 html.dark .text-slate-500 { color: var(--text-muted) !important; }
 html.dark .text-slate-400 { color: var(--text-faint) !important; }
 
 /* ==========================================================================
-   Dark Mode — Surfaces & Sections
+   Dark Mode — Layered Architectural Surfaces & Sections
    ========================================================================== */
-html.dark section.bg-white,
-html.dark section.bg-slate-50,
-html.dark main,
-html.dark div.bg-white:not(.badge-custom):not(.spec-pill),
-html.dark div.bg-slate-50 {
+html.dark main {
     background-color: var(--bg-page) !important;
+}
+
+html.dark section.bg-white {
+    background-color: var(--bg-surface) !important;
+}
+
+html.dark section.bg-slate-50 {
+    background-color: var(--bg-page) !important;
+}
+
+html.dark div.bg-white:not(.badge-custom):not(.spec-pill) {
+    background-color: var(--bg-raised) !important;
+}
+
+html.dark div.bg-slate-50 {
+    background-color: var(--bg-subtle) !important;
 }
 
 html.dark .border-slate-200,

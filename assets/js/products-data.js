@@ -3,7 +3,7 @@
  * 
  * Shop Owner: Muhammad Basil
  * WhatsApp: 03044614270 (Intl: 923044614270)
- * Address: Shop No. 12, Farooq Center, Tehsil Road, Gujranwala
+ * Address: Shop No. 14, Farooq Center, Tehsil Road, Gujranwala
  */
 
 const STORE_CONFIG = {
@@ -14,7 +14,7 @@ const STORE_CONFIG = {
     phoneDisplay: "+92 304 4614270 (MB_ accessories)",
     whatsappNumber: "923044614270", // Target: 03044614270 without '+' or spaces
     email: "info@mbaccessories.pk",
-    address: "Shop No. 12, Farooq Center, Tehsil Road, Gujranwala, Pakistan",
+    address: "Shop No. 14, Farooq Center, Tehsil Road, Gujranwala, Pakistan",
     timing: "Monday - Saturday: 10:00 AM - 10:00 PM (Sunday Closed)",
     currency: "Rs.",
     freeDeliveryThreshold: 3000
