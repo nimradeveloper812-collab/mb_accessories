@@ -1255,9 +1255,6 @@ function initStatsCounters() {
         } else if (text.includes('9+')) {
             targetNum = 9;
             suffix = '+';
-        } else if (text.includes('7 Days')) {
-            targetNum = 7;
-            suffix = ' Days';
         } else {
             return;
         }

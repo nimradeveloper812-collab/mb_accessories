@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MB ACCESSORIES (Muhammad Basil) - Centralized Products & Categories Data
  * 
  * Shop Owner: Muhammad Basil
@@ -52,7 +52,7 @@ const CATEGORIES = [
         icon: "fa-solid fa-headphones",
         description: "UT STAR MYSTIC UT PRO 2, UT STAR EMINENCE ANC Earbuds, UT STAR Type-C & 3.5mm Heavy Bass Earphones, and premium audio gear.",
         image: "assets/images/categories/airpods-handfree.jpg",
-        itemCount: 4
+        itemCount: 5
     },
     {
         id: "chargers-cables",
@@ -60,7 +60,7 @@ const CATEGORIES = [
         icon: "fa-solid fa-bolt",
         description: "Apple 40W Adapter, Samsung 25W PD Adapter, UT STAR 45W, 35W & 25W GaN Chargers, Adapter Kits, Fast Charging Data Cables, and premium charging gear.",
         image: "assets/images/categories/chargers-cables.jpg",
-        itemCount: 14
+        itemCount: 16
     },
     {
         id: "covers-protectors",
@@ -190,6 +190,30 @@ const PRODUCTS = [
             "Tangle-Free Flexible Cable & Strong Universal Compatibility"
         ],
         compatibility: "All Android Mobiles with 3.5mm Jack, Keypad Phones, MP3 Players, Laptops, Tablets & PC"
+    },
+    {
+        id: "mb-tws-vesper-ibex-d2",
+        name: "UT STAR VESPER IBEX D2 TWS Wireless Earbuds",
+        category: "airpods-handfree",
+        price: 4800,
+        originalPrice: 6500,
+        badge: "100H + Gaming",
+        rating: 4.8,
+        reviewsCount: 47,
+        image: "assets/images/products/ut-star-vesper-ibex-d2-tws-earbuds.jpg",
+        featured: true,
+        inStock: true,
+        shortDesc: "UT STAR VESPER (Model IBEX D2) Premium TWS Wireless Earbuds. Crystal-clear calls with ENC Noise Cancelling Mic, massive 100 hours total playtime, ultra-low 45ms gaming mode, and a sleek transparent charging case — all at an unbeatable price.",
+        specs: [
+            "ENC Noise Cancelling Mic for Crystal-Clear Calls",
+            "Up to 100 Hours Total Playtime with Charging Case",
+            "Ultra-Low 45ms Gaming Mode — Zero Lag Audio",
+            "Bluetooth 5.3 Instant Auto-Pairing",
+            "Deep Bass Hi-Fi Sound Drivers with Touch Controls",
+            "Ergonomic In-Ear Fit with Sweat Resistance",
+            "Premium Transparent Flip-Lid Charging Case"
+        ],
+        compatibility: "iPhone, Samsung, Xiaomi, Vivo, Oppo, Infinix, Realme, PC & all Bluetooth Devices"
     },
 
     // 5. Chargers & Data Cables
@@ -358,8 +382,8 @@ const PRODUCTS = [
         id: "mb-chg-apple-40w",
         name: "Apple Original 100% 40W Dynamic Power Adapter (60W Max)",
         category: "chargers-cables",
-        price: 6000,
-        originalPrice: 8500,
+        price: 5000,
+        originalPrice: 6500,
         badge: "100% Original",
         rating: 5.0,
         reviewsCount: 58,
@@ -376,6 +400,51 @@ const PRODUCTS = [
             "Optimized Battery Health & Rapid Fast Charging"
         ],
         compatibility: "iPhone 16, 15, 14, 13, 12, 11 series, iPad Pro/Air, Apple Watch & MacBooks"
+    },
+    {
+        id: "mb-chg-apple-40w-pro",
+        name: "Apple 40W Dynamic Power Adapter - Pro Edition (60W Max Peak)",
+        category: "chargers-cables",
+        price: 6000,
+        originalPrice: 8500,
+        badge: "Pro Edition",
+        rating: 5.0,
+        reviewsCount: 91,
+        image: "assets/images/products/apple-40w-premium-6000.jpg",
+        featured: true,
+        inStock: true,
+        shortDesc: "Top-tier Apple 40W Dynamic Power Adapter — Pro Edition with 60W Max Peak output. The ultimate charging experience engineered for Apple ecosystem users who demand maximum speed, reliability, and device longevity. Clinically tested for zero voltage fluctuation and guaranteed thermal safety.",
+        specs: [
+            "Apple Certified Pro Edition — Zero Compromise Quality",
+            "40W Intelligent Dynamic Output + 60W Max Peak Surge Power",
+            "Advanced GaN-Level Thermal Management & Surge Suppression",
+            "USB-C Power Delivery 3.0 — Fastest Safe Charging Protocol",
+            "Smart Battery Health Optimization (Preserves Long-Term Capacity)",
+            "Foldable Flat-Blade Pins — Ultra Compact Premium Build",
+            "Safe with All iPhone, iPad, MacBook & USB-C Devices"
+        ],
+        compatibility: "iPhone 16 Pro Max, 15 Pro, 14, 13, 12, 11 series, iPad Pro/Air, MacBook Air/Pro, Apple Watch"
+    },
+    {
+        id: "mb-chg-apple-40w-lite",
+        name: "Apple 40W Dynamic Power Adapter - Standard (60W Max)",
+        category: "chargers-cables",
+        price: 2000,
+        originalPrice: 2800,
+        badge: "Best Value",
+        rating: 4.3,
+        reviewsCount: 34,
+        image: "assets/images/products/apple-40w-budget-2000.jpg",
+        featured: false,
+        inStock: true,
+        shortDesc: "Reliable Apple 40W Dynamic Power Adapter at an unbeatable price. Gets the job done with solid fast charging performance for everyday iPhone and iPad users. Great value for anyone upgrading from a slow charger.",
+        specs: [
+            "40W Dynamic Charging Output (60W Max)",
+            "USB-C Fast Charging Port",
+            "Compatible with iPhone & iPad",
+            "Compact & Travel-Friendly Design"
+        ],
+        compatibility: "iPhone 15, 14, 13, 12, 11 series, iPad, Apple Watch"
     },
     {
         id: "mb-chg-sam-25w",
@@ -427,7 +496,7 @@ const PRODUCTS = [
         id: "mb-chg-ut-103",
         name: "UT STAR 35W GaN Dual Port QC 3.0 & Type-C Fast Charger (CH UT-103)",
         category: "chargers-cables",
-        price: 1000,
+        price: 800,
         originalPrice: 1600,
         badge: "35W GaN Dual Port",
         rating: 4.8,
@@ -450,7 +519,7 @@ const PRODUCTS = [
         id: "mb-chg-ut-kit",
         name: "UT STAR Fast Charging Power Adapter Kit with Type-C Cable",
         category: "chargers-cables",
-        price: 1000,
+        price: 800,
         originalPrice: 1500,
         badge: "Complete Kit",
         rating: 4.8,
@@ -473,7 +542,7 @@ const PRODUCTS = [
         id: "mb-chg-ut-45w",
         name: "UT STAR 45W Max GaN Dual Port Quick Charger",
         category: "chargers-cables",
-        price: 1900,
+        price: 1800,
         originalPrice: 2800,
         badge: "45W GaN Dual",
         rating: 4.9,
@@ -496,7 +565,7 @@ const PRODUCTS = [
         id: "mb-chg-ut-nf01",
         name: "UT STAR 25W GaN Dual Port PD & QC 3.2 Fast Charger (UT-NF01)",
         category: "chargers-cables",
-        price: 1300,
+        price: 1500,
         originalPrice: 1950,
         badge: "25W GaN Dual",
         rating: 4.8,
