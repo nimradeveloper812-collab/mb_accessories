@@ -26,10 +26,10 @@
     --accent: #C98109;
     --accent-hover: #A86A06;
 
-    /* WhatsApp — Studio Balanced Emerald */
-    --whatsapp: #15824E;
-    --whatsapp-hover: #116B40;
-    --whatsapp-gradient: linear-gradient(135deg, #18965A, #137847);
+    /* Instagram — Studio Balanced Gradient */
+    --instagram: #C13584;
+    --instagram-hover: #A3246D;
+    --instagram-gradient: linear-gradient(135deg, #E1306C, #C13584, #833AB4);
 
     /* ── Light Theme Surfaces ── */
     --bg-page: #F6F5F1;          /* warm architectural limestone */
@@ -97,6 +97,7 @@
     /* Shadow glow (refined subtle depth) */
     --shadow-glow-blue: 0 6px 20px -4px rgba(36, 71, 178, 0.20);
     --shadow-glow-emerald: 0 6px 20px -4px rgba(21, 130, 78, 0.24);
+    --shadow-glow-instagram: 0 6px 20px -4px rgba(225, 48, 108, 0.28);
 }
 
 /* --------------------------------------------------------------------------
@@ -131,9 +132,9 @@ html.dark {
     --secondary-hover: #249B93;
     --secondary-light: rgba(44, 181, 172, 0.12);
 
-    --whatsapp: #1E9E63;
-    --whatsapp-hover: #178452;
-    --whatsapp-gradient: linear-gradient(135deg, #21AC6B, #198C57);
+    --instagram: #E1306C;
+    --instagram-hover: #C13584;
+    --instagram-gradient: linear-gradient(135deg, #E1306C, #C13584, #833AB4);
 
     --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.22);
     --shadow-sm: 0 1px 4px 0 rgba(0, 0, 0, 0.28), 0 1px 2px -1px rgba(0, 0, 0, 0.18);
@@ -145,6 +146,7 @@ html.dark {
 
     --shadow-glow-blue: 0 8px 24px -4px rgba(108, 146, 244, 0.22);
     --shadow-glow-emerald: 0 8px 24px -4px rgba(30, 158, 99, 0.24);
+    --shadow-glow-instagram: 0 8px 24px -4px rgba(225, 48, 108, 0.28);
 }
 
 /* ==========================================================================
@@ -438,6 +440,8 @@ button, a {
 button,
 a.bg-blue-600,
 a.bg-emerald-600,
+a.instagram-btn,
+button.instagram-btn,
 a.bg-slate-900,
 a.bg-amber-500,
 .btn-interactive {
@@ -451,6 +455,8 @@ a.bg-amber-500,
 button:hover,
 a.bg-blue-600:hover,
 a.bg-emerald-600:hover,
+a.instagram-btn:hover,
+button.instagram-btn:hover,
 a.bg-slate-900:hover,
 a.bg-amber-500:hover {
     transform: translateY(-1px);
@@ -473,9 +479,9 @@ a:hover > i.fa-angle-right {
     transform: translateX(3px);
 }
 
-/* WhatsApp icon subtle tilt */
-a.bg-emerald-600:hover > i.fa-whatsapp,
-button.bg-emerald-600:hover > i.fa-whatsapp {
+/* Instagram icon subtle tilt */
+a.instagram-btn:hover > i.fa-instagram,
+button.instagram-btn:hover > i.fa-instagram {
     transform: scale(1.12) rotate(4deg);
 }
 
@@ -499,26 +505,26 @@ button.bg-emerald-600:hover > i.fa-whatsapp {
     transition: left 0.7s ease-in-out;
 }
 
-/* WhatsApp Float */
-.whatsapp-float {
+/* Instagram Float */
+.instagram-float {
     position: fixed;
     bottom: 24px; right: 24px;
     z-index: 999;
-    background: var(--whatsapp-gradient);
+    background: var(--instagram-gradient);
     color: #ffffff;
-    box-shadow: var(--shadow-glow-emerald);
+    box-shadow: var(--shadow-glow-instagram);
     transition: transform var(--dur-hover) var(--ease-out-back),
                 box-shadow var(--dur-hover) var(--ease-out-expo);
     will-change: transform;
 }
-.whatsapp-float:hover {
+.instagram-float:hover {
     transform: scale(1.08) translateY(-2px);
-    box-shadow: 0 12px 28px -4px rgba(34, 168, 107, 0.45);
+    box-shadow: 0 12px 28px -4px rgba(225, 48, 108, 0.45);
 }
-.whatsapp-float:active { transform: scale(0.95); }
+.instagram-float:active { transform: scale(0.95); }
 
-/* WhatsApp Tooltip */
-.whatsapp-tooltip {
+/* Instagram Tooltip */
+.instagram-tooltip {
     position: absolute;
     right: 68px; top: 50%;
     transform: translateY(-50%) translateX(8px);
@@ -534,7 +540,7 @@ button.bg-emerald-600:hover > i.fa-whatsapp {
     box-shadow: var(--shadow-md);
     transition: all var(--dur-hover) var(--ease-out-expo);
 }
-.whatsapp-tooltip::after {
+.instagram-tooltip::after {
     content: '';
     position: absolute;
     right: -5px; top: 50%;
@@ -543,18 +549,18 @@ button.bg-emerald-600:hover > i.fa-whatsapp {
     border-style: solid;
     border-color: transparent transparent transparent var(--text-primary);
 }
-.whatsapp-float:hover .whatsapp-tooltip {
+.instagram-float:hover .instagram-tooltip {
     opacity: 1;
     transform: translateY(-50%) translateX(0);
 }
 
 /* Pulse */
-.whatsapp-pulse::before {
+.instagram-pulse::before {
     content: '';
     position: absolute;
     inset: -4px;
     border-radius: 9999px;
-    background: rgba(34, 168, 107, 0.30);
+    background: rgba(225, 48, 108, 0.30);
     animation: pulseWave 2.6s infinite cubic-bezier(0.24, 0, 0.38, 1);
     z-index: -1;
 }
@@ -1103,9 +1109,9 @@ html:not(.dark) .bg-slate-50 {
     }
     .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     .product-card:hover, .category-card:hover, button:hover,
-    a:hover, .whatsapp-float:hover, #back-to-top:hover { transform: none !important; }
+    a:hover, .instagram-float:hover, #back-to-top:hover { transform: none !important; }
     .product-card img, .category-card .cat-img { transform: none !important; }
-    .whatsapp-pulse::before { display: none !important; }
+    .instagram-pulse::before { display: none !important; }
     #scroll-progress-bar { display: none !important; }
 }
 
@@ -1113,7 +1119,7 @@ html:not(.dark) .bg-slate-50 {
    Print
    ========================================================================== */
 @media print {
-    .glass-nav, .whatsapp-float, #toast-container, .inquiry-badge,
+    .glass-nav, .instagram-float, #toast-container, .inquiry-badge,
     #back-to-top, #scroll-progress-bar { display: none !important; }
     body { background: #ffffff !important; color: #000000 !important; }
 }

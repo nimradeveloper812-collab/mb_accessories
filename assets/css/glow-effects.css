@@ -54,7 +54,7 @@ html.dark {
 .glow-card-subtle::before,
 .trust-badge-card::before,
 .faq-card::before,
-.whatsapp-float::after {
+.instagram-float::after {
     display: none !important;
     content: none !important;
     animation: none !important;
@@ -116,7 +116,7 @@ html.dark {
     border-color: var(--card-border-hover) !important;
 }
 
-.whatsapp-float {
+.instagram-float {
     overflow: visible !important;
 }
 

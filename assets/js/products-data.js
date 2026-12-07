@@ -2,7 +2,7 @@
  * MB ACCESSORIES (Muhammad Basil) - Centralized Products & Categories Data
  * 
  * Shop Owner: Muhammad Basil
- * WhatsApp: 03044614270 (Intl: 923044614270)
+ * Instagram: https://www.instagram.com/invites/contact/?utm_content=hmbraz2&avpt=17jqzjuc9wvzm
  * Address: Shop No. 14, Farooq Center, Tehsil Road, Gujranwala
  */
 
@@ -12,7 +12,7 @@ const STORE_CONFIG = {
     ownerName: "MB_ accessories",
     phone: "0304-4614270",
     phoneDisplay: "+92 304 4614270 (MB_ accessories)",
-    whatsappNumber: "923044614270", // Target: 03044614270 without '+' or spaces
+    instagramUrl: "https://www.instagram.com/invites/contact/?utm_content=hmbraz2&avpt=17jqzjuc9wvzm",
     email: "info@mbaccessories.pk",
     address: "Shop No. 14, Farooq Center, Tehsil Road, Gujranwala, Pakistan",
     timing: "Monday - Saturday: 10:00 AM - 10:00 PM (Sunday Closed)",
@@ -639,7 +639,7 @@ const TESTIMONIALS = [
     {
         name: "Ali Raza",
         city: "Gujranwala",
-        comment: "Bohot achi shop ha! MB_ accessories ne WhatsApp par bohot acha guide kia aur LCD foran shop se mil gayi. Quality 100% original ha.",
+        comment: "Bohot achi shop ha! MB_ accessories ne Instagram par bohot acha guide kia aur LCD foran shop se mil gayi. Quality 100% original ha.",
         rating: 5,
         product: "OLED Display & Touch Glass"
     },

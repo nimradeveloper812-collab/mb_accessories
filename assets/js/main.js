@@ -1,7 +1,7 @@
 /**
  * MB ACCESSORIES - Main Interactive JavaScript
  * Powers Dynamic Rendering, Search, Filtering, Quick View Modal,
- * Inquiry Bag, WhatsApp Direct Message Generation, and
+ * Inquiry Bag, Instagram Direct Link Generation, and
  * Commercial-Grade Motion Micro-interactions & Animations.
  */
 
@@ -11,30 +11,23 @@ let activeCategoryFilter = 'all';
 let searchQuery = '';
 let currentSort = 'default';
 
-/* ==========================================================================
-   Universal WhatsApp Opener — works on Android, iOS, Desktop
-   ========================================================================== */
-function openWhatsApp(message) {
-    const phone = '923044614270';
-    const encoded = encodeURIComponent(message || '');
-    const waUrl   = `https://wa.me/${phone}?text=${encoded}`;
+const INSTAGRAM_URL = (typeof STORE_CONFIG !== 'undefined' && STORE_CONFIG.instagramUrl)
+    ? STORE_CONFIG.instagramUrl
+    : 'https://www.instagram.com/invites/contact/?utm_content=hmbraz2&avpt=17jqzjuc9wvzm';
 
-    // On mobile: try native whatsapp:// URI first, fall back to wa.me
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-    if (isMobile) {
-        const nativeUrl = `whatsapp://send?phone=${phone}&text=${encoded}`;
-        const start = Date.now();
-        const fallback = setTimeout(() => {
-            if (Date.now() - start < 2000) {
-                window.open(waUrl, '_blank');
-            }
-        }, 1500);
-        window.location.href = nativeUrl;
-        // If native app opens, cancel the fallback (page loses focus)
-        window.addEventListener('blur', () => clearTimeout(fallback), { once: true });
-    } else {
-        window.open(waUrl, '_blank');
+function copyOrderMessage(message) {
+    if (!message || !navigator.clipboard || !navigator.clipboard.writeText) return;
+    navigator.clipboard.writeText(message).catch(() => {});
+}
+
+/* ==========================================================================
+   Universal Instagram Opener — opens store Instagram link from footer
+   ========================================================================== */
+function openInstagram(message) {
+    if (message) {
+        copyOrderMessage(message);
     }
+    window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer');
 }
 
 // DOM Ready
@@ -44,8 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavbar();
     initNavbarScroll();
     initInquiryBag();
-    initFloatingWhatsApp();
-    initWhatsAppTooltip();
+    initFloatingInstagram();
+    initInstagramTooltip();
     initBackToTop();
     initButtonShimmer();
     
@@ -359,11 +352,11 @@ function createProductCardHTML(product, index = 0) {
                     ` : ''}
                 </div>
 
-                <!-- Action Buttons: WhatsApp Inquire & Quick View -->
+                <!-- Action Buttons: Instagram Inquire & Quick View -->
                 <div class="grid grid-cols-5 gap-2">
-                    <a href="#" onclick="openWhatsApp(generateWhatsAppLink(PRODUCTS.find(p=>p.id==='${product.id}'))); return false;" class="col-span-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 text-xs shadow-sm transition active:scale-98">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span>Order on WhatsApp</span>
+                    <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" onclick="copyOrderMessage(generateInstagramMessage(PRODUCTS.find(p=>p.id==='${product.id}')))" class="col-span-4 instagram-btn text-white font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 text-xs shadow-sm transition active:scale-98">
+                        <i class="fa-brands fa-instagram text-sm"></i>
+                        <span>Order on Instagram</span>
                     </a>
                     <button onclick="openQuickView('${product.id}')" title="View Details" class="col-span-1 bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-600 rounded-xl flex items-center justify-center transition active:scale-95">
                         <i class="fa-solid fa-arrow-right text-xs"></i>
@@ -518,10 +511,10 @@ function renderFeaturedProducts(filter = 'all') {
                     <i class="fa-solid fa-box-open"></i>
                 </div>
                 <h4 class="text-base font-bold text-slate-800">No products found in this category</h4>
-                <p class="text-xs text-slate-500 mt-1">Please check back soon or inquire directly on WhatsApp for fresh stock!</p>
-                <a href="#" onclick="openWhatsApp('Assalam-o-Alaikum MB Accessories! Do you have stock for ${selectedTitle}?'); return false;" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-sm active:scale-95">
-                    <i class="fa-brands fa-whatsapp text-sm"></i>
-                    <span>Inquire on WhatsApp</span>
+                <p class="text-xs text-slate-500 mt-1">Please check back soon or inquire directly on Instagram for fresh stock!</p>
+                <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 instagram-btn text-white rounded-xl text-xs font-bold transition shadow-sm active:scale-95">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                    <span>Inquire on Instagram</span>
                 </a>
             </div>
         `;
@@ -683,14 +676,14 @@ function applyCatalogFilters() {
                 <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 mx-auto flex items-center justify-center text-2xl mb-4 border border-blue-100">
                     <i class="fa-solid fa-boxes-packing"></i>
                 </div>
-                <h3 class="text-xl font-black text-slate-900">Fresh Stock Available on WhatsApp for ${catName}</h3>
+                <h3 class="text-xl font-black text-slate-900">Fresh Stock Available on Instagram for ${catName}</h3>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1.5 max-w-lg mx-auto leading-relaxed">
-                    We have ready stock available at our Farooq Center, Gujranwala shop! Contact MB_ accessories on WhatsApp to get instant live photos, model compatibility, and wholesale/retail rates.
+                    We have ready stock available at our Farooq Center, Gujranwala shop! Contact MB_ accessories on Instagram to get instant live photos, model compatibility, and wholesale/retail rates.
                 </p>
                 <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-                    <a href="#" onclick="openWhatsApp('Assalam-o-Alaikum MB Accessories! I want to inquire about ${catName}.'); return false;" rel="noopener noreferrer" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-emerald-600/20 flex items-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Inquire ${catName} via WhatsApp</span>
+                    <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" class="px-6 py-3 instagram-btn text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-2">
+                        <i class="fa-brands fa-instagram text-base"></i>
+                        <span>Inquire ${catName} via Instagram</span>
                     </a>
                     <button onclick="document.getElementById('reset-filters-btn').click()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">
                         View All Products
@@ -753,7 +746,7 @@ function renderAllCategoriesPage() {
                             <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Inventory Status:</span>
                             <div class="py-2 flex items-center gap-2 text-xs text-amber-600 font-medium">
                                 <i class="fa-solid fa-clock-rotate-left text-[11px]"></i>
-                                <span>Fresh stock arriving soon — Inquire on WhatsApp</span>
+                                <span>Fresh stock arriving soon — Inquire on Instagram</span>
                             </div>
                         `}
                     </div>
@@ -761,9 +754,9 @@ function renderAllCategoriesPage() {
 
                 <!-- Action Button -->
                 <div class="mt-6 pt-4 border-t border-slate-100">
-                    <a href="${sampleItems.length > 0 ? `products.html?category=${cat.id}` : '#'}" ${sampleItems.length === 0 ? `onclick="openWhatsApp('Assalam-o-Alaikum MB Accessories! Do you have stock for ${cat.name}?'); return false;"` : ''} class="w-full ${sampleItems.length > 0 ? 'bg-slate-900 group-hover:bg-blue-600' : 'bg-emerald-600 hover:bg-emerald-700'} text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition duration-300 shadow-sm active:scale-98">
-                        <span>${sampleItems.length > 0 ? `View All ${cat.name}` : `Inquire on WhatsApp`}</span>
-                        <i class="${sampleItems.length > 0 ? 'fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1' : 'fa-brands fa-whatsapp text-sm'} transition-transform"></i>
+                    <a href="${sampleItems.length > 0 ? `products.html?category=${cat.id}` : INSTAGRAM_URL}" ${sampleItems.length === 0 ? `target="_blank" rel="noopener noreferrer"` : ''} class="w-full ${sampleItems.length > 0 ? 'bg-slate-900 group-hover:bg-blue-600' : 'instagram-btn'} text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition duration-300 shadow-sm active:scale-98">
+                        <span>${sampleItems.length > 0 ? `View All ${cat.name}` : `Inquire on Instagram`}</span>
+                        <i class="${sampleItems.length > 0 ? 'fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1' : 'fa-brands fa-instagram text-sm'} transition-transform"></i>
                     </a>
                 </div>
             </div>
@@ -860,9 +853,9 @@ function openQuickView(productId) {
 
                 <!-- CTAs -->
                 <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
-                    <a href="#" onclick="openWhatsApp(generateWhatsAppLink(PRODUCTS.find(p=>p.id==='${product.id}'))); return false;" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs shadow-md transition active:scale-98">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Order Now on WhatsApp</span>
+                    <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" onclick="copyOrderMessage(generateInstagramMessage(PRODUCTS.find(p=>p.id==='${product.id}')))" class="flex-1 instagram-btn text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs shadow-md transition active:scale-98">
+                        <i class="fa-brands fa-instagram text-base"></i>
+                        <span>Order Now on Instagram</span>
                     </a>
                     <button onclick="toggleInquiryBag('${product.id}'); updateModalInquiryButton('${product.id}')" id="modal-inquiry-btn" class="px-4 py-3 rounded-xl text-xs font-bold border ${inBag ? 'bg-amber-500 text-white border-amber-500' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'} transition flex items-center justify-center gap-2 active:scale-95">
                         <i class="fa-solid ${inBag ? 'fa-check' : 'fa-list-check'}"></i>
@@ -991,7 +984,7 @@ function updateBagBadge() {
 function renderInquiryDrawerItems() {
     const container = document.getElementById('inquiry-items-container');
     const totalElem = document.getElementById('inquiry-total-estimate');
-    const whatsappBtn = document.getElementById('inquiry-send-whatsapp-btn');
+    const instagramBtn = document.getElementById('inquiry-send-instagram-btn');
     if (!container) return;
 
     if (inquiryBag.length === 0) {
@@ -1005,9 +998,9 @@ function renderInquiryDrawerItems() {
             </div>
         `;
         if (totalElem) totalElem.textContent = `${STORE_CONFIG.currency} 0`;
-        if (whatsappBtn) {
-            whatsappBtn.classList.add('opacity-50', 'pointer-events-none');
-            whatsappBtn.href = '#';
+        if (instagramBtn) {
+            instagramBtn.classList.add('opacity-50', 'pointer-events-none');
+            instagramBtn.href = '#';
         }
         return;
     }
@@ -1031,33 +1024,33 @@ function renderInquiryDrawerItems() {
 
     if (totalElem) totalElem.textContent = `${STORE_CONFIG.currency} ${total.toLocaleString()}`;
     
-    if (whatsappBtn) {
-        whatsappBtn.classList.remove('opacity-50', 'pointer-events-none');
-        whatsappBtn.href = '#';
-        whatsappBtn.onclick = (e) => {
-            e.preventDefault();
-            const msg = generateBulkWhatsAppLink();
-            if (msg) openWhatsApp(msg);
+    if (instagramBtn) {
+        instagramBtn.classList.remove('opacity-50', 'pointer-events-none');
+        instagramBtn.href = INSTAGRAM_URL;
+        instagramBtn.onclick = () => {
+            const msg = generateBulkInstagramMessage();
+            if (msg) copyOrderMessage(msg);
         };
     }
 }
 
 /* ==========================================================================
-   WhatsApp Link Generators (Universal - Works with Personal & Regular WhatsApp)
+   Instagram Order Message Generators & Floating Button
    ========================================================================== */
-function generateWhatsAppLink(product) {
-    const text = `Assalam-o-Alaikum MB Accessories! 👋\n\nI want to order / inquire about:\n📌 *${product.name}*\n💰 Price: ${STORE_CONFIG.currency} ${product.price.toLocaleString()}\n\nIs this in stock at Farooq Center, Gujranwala?`;
+function generateInstagramMessage(product) {
+    if (!product) return '';
+    const text = `Assalam-o-Alaikum MB Accessories! 👋\n\nI want to order / inquire about:\n📌 ${product.name}\n💰 Price: ${STORE_CONFIG.currency} ${product.price.toLocaleString()}\n\nIs this in stock at Farooq Center, Gujranwala?`;
     return text;
 }
 
-function generateBulkWhatsAppLink() {
+function generateBulkInstagramMessage() {
     if (inquiryBag.length === 0) return null;
     let text = `Assalam-o-Alaikum MB Accessories! 👋\n\nI would like to order these items from your shop:\n\n`;
     let total = 0;
 
     inquiryBag.forEach((item, i) => {
         total += item.price;
-        text += `${i + 1}. *${item.name}* (${STORE_CONFIG.currency} ${item.price.toLocaleString()})\n`;
+        text += `${i + 1}. ${item.name} (${STORE_CONFIG.currency} ${item.price.toLocaleString()})\n`;
     });
 
     text += `\n💵 Total: ${STORE_CONFIG.currency} ${total.toLocaleString()}`;
@@ -1066,24 +1059,19 @@ function generateBulkWhatsAppLink() {
     return text;
 }
 
-function initFloatingWhatsApp() {
-    const floatBtn = document.getElementById('floating-whatsapp');
+function initFloatingInstagram() {
+    const floatBtn = document.getElementById('floating-instagram');
     if (floatBtn) {
-        const text = `Assalam-o-Alaikum MB Accessories! Main aap ki website dekh raha hoon aur mujhe inquiry karni hai.`;
-        floatBtn.href = '#';
-        floatBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            openWhatsApp(text);
-        });
+        floatBtn.href = INSTAGRAM_URL;
     }
 }
 
-function initWhatsAppTooltip() {
-    const floatBtn = document.getElementById('floating-whatsapp');
-    if (floatBtn && !floatBtn.querySelector('.whatsapp-tooltip')) {
+function initInstagramTooltip() {
+    const floatBtn = document.getElementById('floating-instagram');
+    if (floatBtn && !floatBtn.querySelector('.instagram-tooltip')) {
         const tooltip = document.createElement('span');
-        tooltip.className = 'whatsapp-tooltip';
-        tooltip.textContent = 'Chat on WhatsApp';
+        tooltip.className = 'instagram-tooltip';
+        tooltip.textContent = 'DM on Instagram';
         floatBtn.appendChild(tooltip);
     }
 }
@@ -1142,7 +1130,7 @@ function initContactForm() {
             submitBtn.disabled = true;
             submitBtn.innerHTML = `
                 <i class="fa-solid fa-circle-notch fa-spin text-lg"></i>
-                <span>Opening WhatsApp Chat...</span>
+                <span>Opening Instagram...</span>
             `;
             submitBtn.style.opacity = '0.9';
         }
@@ -1151,12 +1139,12 @@ function initContactForm() {
         const phone = form.elements['phone'] ? form.elements['phone'].value : '';
         const message = form.elements['message'] ? form.elements['message'].value : '';
 
-        const waText = `Assalam-o-Alaikum MB Accessories!\n\nMy name is *${name}* (${phone}).\nMessage: ${message}`;
+        const igText = `Assalam-o-Alaikum MB Accessories!\n\nMy name is ${name} (${phone}).\nMessage: ${message}`;
         
+        openInstagram(igText);
+        showToast('Inquiry copied! Opening MB_ accessories on Instagram...');
+        form.reset();
         setTimeout(() => {
-            openWhatsApp(waText);
-            showToast('Opening WhatsApp chat with MB_ accessories (0304-4614270)...');
-            form.reset();
             if (submitBtn) {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalContent;

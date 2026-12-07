@@ -103,17 +103,21 @@ html:not(.dark) button.bg-blue-600:hover {
     box-shadow: 0 8px 20px -4px rgba(36, 71, 178, 0.34);
 }
 
-/* Studio Emerald WhatsApp Buttons */
-a.bg-emerald-600,
-button.bg-emerald-600 {
-    background-color: var(--whatsapp);
-    box-shadow: 0 2px 8px -2px rgba(21, 130, 78, 0.26);
+/* Studio Instagram Buttons */
+a.instagram-btn,
+button.instagram-btn {
+    background: var(--instagram-gradient);
+    background-color: var(--instagram);
+    color: #ffffff;
+    box-shadow: 0 2px 10px -2px rgba(225, 48, 108, 0.30);
+    border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-a.bg-emerald-600:hover,
-button.bg-emerald-600:hover {
-    background-color: var(--whatsapp-hover);
-    box-shadow: 0 8px 20px -4px rgba(21, 130, 78, 0.32);
+a.instagram-btn:hover,
+button.instagram-btn:hover {
+    background: linear-gradient(135deg, #C8235B, #A3246D, #6F299B);
+    background-color: var(--instagram-hover);
+    box-shadow: 0 8px 20px -4px rgba(225, 48, 108, 0.38);
 }
 
 /* Open Full Catalogue CTA (replaces shiny blue gradient) */
@@ -273,7 +277,7 @@ html.dark #inquiry-bag-btn .inquiry-badge {
     background-color: #4F75E3;
 }
 
-/* Header WhatsApp pill */
+/* Header Instagram pill */
 header a.hidden.sm\:inline-flex {
     min-height: 40px;
     height: 40px;
@@ -412,6 +416,9 @@ html.dark section a.dark\:bg-slate-700:hover {
 html.dark .bg-emerald-50 {
     background-color: rgba(30, 158, 99, 0.12) !important;
 }
+html.dark .bg-pink-50 {
+    background-color: rgba(225, 48, 108, 0.14) !important;
+}
 html.dark .bg-amber-50 {
     background-color: rgba(217, 146, 18, 0.12) !important;
 }
@@ -451,12 +458,18 @@ html.dark .border-amber-200 {
 html.dark .text-emerald-600 {
     color: #34C785 !important;
 }
+html.dark .text-pink-600 {
+    color: #F472B6 !important;
+}
 html.dark .text-amber-600,
 html.dark .text-amber-700 {
     color: #EAB34B !important;
 }
 html.dark a.bg-white .text-emerald-600 {
     color: #15824E !important;
+}
+html.dark a.bg-white .text-pink-600 {
+    color: #C13584 !important;
 }
 
 /* Empty-state & secondary neutral bg-slate-100 buttons in Dark Mode */
@@ -1016,13 +1029,13 @@ footer li a.text-blue-400 {
 /* --------------------------------------------------------------------------
    13. FLOATING BUTTONS & TOASTS
    -------------------------------------------------------------------------- */
-.whatsapp-float {
-    background: linear-gradient(135deg, #199A5B, #137A48) !important;
-    box-shadow: 0 8px 24px -4px rgba(19, 122, 72, 0.45), 0 2px 6px rgba(0, 0, 0, 0.14) !important;
+.instagram-float {
+    background: linear-gradient(135deg, #E1306C, #C13584, #833AB4) !important;
+    box-shadow: 0 8px 24px -4px rgba(225, 48, 108, 0.45), 0 2px 6px rgba(0, 0, 0, 0.14) !important;
 }
 
-.whatsapp-pulse::before {
-    background: rgba(25, 154, 91, 0.24) !important;
+.instagram-pulse::before {
+    background: rgba(225, 48, 108, 0.24) !important;
     animation: pulseWave 3.6s infinite cubic-bezier(0.24, 0, 0.38, 1) !important;
 }
 

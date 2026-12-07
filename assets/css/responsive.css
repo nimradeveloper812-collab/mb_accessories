@@ -167,7 +167,7 @@ header .h-20 {
     }
 }
 
-/* WhatsApp header button: hide text on tablet to save space */
+/* Instagram header button: hide text on tablet to save space */
 @media (min-width: 640px) and (max-width: 1023px) {
     header a.hidden.sm\:inline-flex span {
         display: none;
@@ -500,8 +500,8 @@ footer .flex.items-center.gap-4 {
    12. FLOATING BUTTONS — Responsive with Safe Areas
    ========================================================================== */
 
-/* WhatsApp float: safe area aware */
-.whatsapp-float {
+/* Instagram float: safe area aware */
+.instagram-float {
     bottom: calc(24px + env(safe-area-inset-bottom));
     right: calc(24px + env(safe-area-inset-right));
 }
@@ -514,16 +514,16 @@ footer .flex.items-center.gap-4 {
 
 /* On small screens, slightly smaller float button */
 @media (max-width: 374px) {
-    .whatsapp-float {
+    .instagram-float {
         width: 52px !important;
         height: 52px !important;
         font-size: 1.5rem !important;
     }
 }
 
-/* WhatsApp tooltip: prevent overflow on small screens */
+/* Instagram tooltip: prevent overflow on small screens */
 @media (max-width: 479px) {
-    .whatsapp-tooltip {
+    .instagram-tooltip {
         display: none !important;
     }
 }
@@ -1074,7 +1074,7 @@ html.dark #contact-form textarea {
    ========================================================================== */
 
 @media print {
-    .whatsapp-float,
+    .instagram-float,
     #back-to-top,
     #scroll-progress-bar,
     #toast-container,
@@ -1141,7 +1141,7 @@ html.dark #contact-form textarea {
         gap: 6px !important;
     }
     
-    /* Hide the WhatsApp button text in action group at tiny sizes */
+    /* Hide the Instagram button text in action group at tiny sizes */
     header a.hidden.sm\:inline-flex {
         display: none !important;
     }
