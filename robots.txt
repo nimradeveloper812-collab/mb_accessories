@@ -7,4 +7,4 @@ Disallow: /test-results/
 Disallow: /playwright-report/
 Disallow: /node_modules/
 
-Sitemap: https://nimradeveloper812-collab.github.io/mb_accessories/sitemap.xml
+Sitemap: https://www.mbaccessories.store/sitemap.xml

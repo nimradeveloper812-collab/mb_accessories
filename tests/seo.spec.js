@@ -22,8 +22,15 @@ test.describe('Technical & On-Page SEO Verification', () => {
     expect(sitemapRes.status()).toBe(200);
     const sitemapText = await sitemapRes.text();
     expect(sitemapText).toContain('<urlset');
-    for (const pagePath of ['mb_accessories/', 'products.html', 'categories.html', 'about.html', 'contact.html', 'faq.html']) {
-      expect(sitemapText, `sitemap.xml missing ${pagePath}`).toContain(pagePath);
+    for (const pageUrl of [
+      'https://www.mbaccessories.store/</loc>',
+      'https://www.mbaccessories.store/products.html',
+      'https://www.mbaccessories.store/categories.html',
+      'https://www.mbaccessories.store/about.html',
+      'https://www.mbaccessories.store/contact.html',
+      'https://www.mbaccessories.store/faq.html',
+    ]) {
+      expect(sitemapText, `sitemap.xml missing ${pageUrl}`).toContain(pageUrl);
     }
 
     const manifestRes = await request.get('/site.webmanifest');
@@ -65,7 +72,7 @@ test.describe('Technical & On-Page SEO Verification', () => {
       expect(robots).toContain('follow');
 
       const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-      expect(canonical).toMatch(/^https:\/\//);
+      expect(canonical).toMatch(/^https:\/\/www\.mbaccessories\.store\//);
 
       await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /logo\.svg/);
       await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', /site\.webmanifest/);
