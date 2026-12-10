@@ -105,4 +105,4 @@ Full instructions are available in:
    - **Standard Hosting**: Upload the files to `public_html` via cPanel File Manager or FTP.
 
 ---
-Developed for **MB ACCESSORIES**.
+Developed for **MB ACCESSORIES** by **[nimradev.site](https://nimradev.site)** (`nimra.developer.8122005@gmail.com`).

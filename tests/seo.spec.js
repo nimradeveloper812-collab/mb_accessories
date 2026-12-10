@@ -37,7 +37,21 @@ test.describe('Technical & On-Page SEO Verification', () => {
     expect(manifestRes.status()).toBe(200);
     const manifestJson = JSON.parse(await manifestRes.text());
     expect(manifestJson.name).toContain('MB ACCESSORIES');
-    expect(Array.isArray(manifestJson.icons) && manifestJson.icons.length > 0).toBe(true);
+    expect(Array.isArray(manifestJson.icons) && manifestJson.icons.length >= 4).toBe(true);
+
+    // Verify all favicon & Google logo assets exist and return 200
+    for (const iconPath of [
+      '/favicon.ico',
+      '/assets/images/favicon.svg',
+      '/assets/images/favicon-48x48.png',
+      '/assets/images/favicon-96x96.png',
+      '/assets/images/favicon-192x192.png',
+      '/assets/images/favicon-512x512.png',
+      '/assets/images/apple-touch-icon.png',
+    ]) {
+      const iconRes = await request.get(iconPath);
+      expect(iconRes.status(), `Missing icon asset: ${iconPath}`).toBe(200);
+    }
   });
 
   test('All 6 pages have unique titles and meta descriptions within SEO limits', async ({ page }) => {
@@ -74,7 +88,11 @@ test.describe('Technical & On-Page SEO Verification', () => {
       const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
       expect(canonical).toMatch(/^https:\/\/www\.mbaccessories\.store\//);
 
-      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /logo\.svg/);
+      await expect(page.locator('link[rel="icon"][href="favicon.ico"]')).toHaveAttribute('sizes', '48x48');
+      await expect(page.locator('link[rel="icon"][sizes="48x48"][type="image/png"]')).toHaveAttribute('href', /favicon-48x48\.png/);
+      await expect(page.locator('link[rel="icon"][sizes="96x96"][type="image/png"]')).toHaveAttribute('href', /favicon-96x96\.png/);
+      await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', /favicon\.svg/);
+      await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /apple-touch-icon\.png/);
       await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', /site\.webmanifest/);
 
       // Open Graph & Twitter
