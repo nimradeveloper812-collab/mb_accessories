@@ -148,7 +148,15 @@ header .h-20 {
 
 @media (min-width: 768px) {
     .site-logo-img {
-        height: 44px;
+        height: 40px;
+        max-width: 215px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-logo-img {
+        height: 42px;
+        max-width: 225px;
     }
 }
 
