@@ -1,0 +1,17 @@
+{
+  "name": "mb-accessories-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated Playwright E2E test suite for MB ACCESSORIES website",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:mobile": "playwright test --project=mobile-chrome",
+    "test:report": "playwright show-report",
+    "serve": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

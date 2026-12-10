@@ -539,9 +539,9 @@ function initCatalogPage() {
 
     if (catParam) activeCategoryFilter = catParam;
     if (searchParam) {
-        searchQuery = searchParam;
+        searchQuery = searchParam.trim().toLowerCase();
         const catalogSearchInput = document.getElementById('catalog-search-input');
-        if (catalogSearchInput) catalogSearchInput.value = searchParam;
+        if (catalogSearchInput) catalogSearchInput.value = searchParam.trim();
     }
 
     renderCatalogCategoryPills();
@@ -665,6 +665,15 @@ function applyCatalogFilters() {
     // Update count
     if (resultCount) {
         resultCount.textContent = `Showing ${filtered.length} of ${PRODUCTS.length} products`;
+    }
+
+    // Update page title dynamically for filtered category/search context
+    if (searchQuery) {
+        document.title = `Search: ${searchQuery} | MB ACCESSORIES`;
+    } else if (activeCategoryFilter !== 'all') {
+        document.title = `${formatCategoryName(activeCategoryFilter)} | MB ACCESSORIES`;
+    } else {
+        document.title = 'All Mobile Accessories & Chargers Catalog | MB ACCESSORIES';
     }
 
     // Render cards with cascading entrance

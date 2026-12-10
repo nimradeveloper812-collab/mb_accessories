@@ -1,0 +1,21 @@
+{
+  "name": "MB ACCESSORIES — Mobile Gear & Spare Parts",
+  "short_name": "MB ACCESSORIES",
+  "description": "Mobile accessories & genuine spare parts in Farooq Center, Gujranwala. Chargers, cables, AirPods, LCDs, batteries, and tempered glass.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "assets/images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/images/categories-showcase.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
