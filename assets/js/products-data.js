@@ -15,7 +15,7 @@ const STORE_CONFIG = {
     instagramUrl: "https://www.instagram.com/invites/contact/?utm_content=hmbraz2&avpt=17jqzjuc9wvzm",
     email: "info@mbaccessories.pk",
     address: "Shop No. 14, Farooq Center, Tehsil Road, Gujranwala, Pakistan",
-    timing: "Monday - Saturday: 10:00 AM - 10:00 PM (Sunday Closed)",
+    timing: "Monday - Saturday: 12:00 AM - 11:00 PM (Sunday Closed)",
     currency: "Rs.",
     freeDeliveryThreshold: 3000
 };
