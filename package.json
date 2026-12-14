@@ -4,6 +4,7 @@
   "private": true,
   "description": "Automated Playwright E2E test suite for MB ACCESSORIES website",
   "scripts": {
+    "build": "node scripts/product-pages.cjs",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",

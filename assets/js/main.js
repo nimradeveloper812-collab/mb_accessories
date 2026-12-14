@@ -313,7 +313,9 @@ function createProductCardHTML(product, index = 0) {
             </div>
 
             <!-- Product Image -->
+            <a href="items/${product.id}.html" class="block w-full h-full">
             <img src="${product.image}" alt="${product.name}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1601593346740-925612772716?w=600&auto=format&fit=crop&q=80'">
+            </a>
         </div>
 
         <!-- Product Content -->
@@ -964,6 +966,8 @@ function removeInquiryItem(productId, event) {
 }
 
 function updateBagBadge() {
+    const detailButton = document.querySelector('#modal-inquiry-btn[data-item]');
+    if (detailButton) updateModalInquiryButton(detailButton.dataset.item);
     const count = inquiryBag.length;
     const badges = document.querySelectorAll('.inquiry-badge');
     badges.forEach(b => {
