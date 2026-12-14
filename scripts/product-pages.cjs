@@ -1,4 +1,4 @@
-// Run npm run build after editing the catalog or shared products.html shell.
+// Run npm run generate:products after editing the catalog or shared products.html shell.
 const fs = require('node:fs');
 const read = file => fs.readFileSync(file, 'utf8').replaceAll('\r\n','\n');
 const { PRODUCTS, STORE_CONFIG } = require('node:vm').runInNewContext(
