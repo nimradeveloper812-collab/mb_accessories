@@ -1,0 +1,166 @@
+/* Keep shared storefront rules ahead of legacy !important utilities. */
+@layer storefront {
+  :root {
+    --ink: #0a1933;
+    --ocean: #1556cf;
+    --line: #dce5f0;
+    --paper: #f5f8fc;
+  }
+  html:not(.dark) :is(body,main,section.bg-slate-50) { background:var(--paper) !important }
+  html:not(.dark) :is(header.glass-nav,section.border-y) { background:white !important }
+  body > div.bg-slate-950, footer.bg-slate-950 { background:var(--ink) !important }
+  header.glass-nav { box-shadow:0 2px 10px #091a3210 !important }
+  header .h-20 { gap:16px !important }
+  header .site-logo-img {
+    height:44px !important;
+    width:min(175px,45vw) !important;
+    max-width:none !important;
+    object-fit:cover !important;
+    object-position:left center !important;
+  }
+  header nav { gap:clamp(14px,1.45vw,24px) !important; white-space:nowrap }
+  header nav a { font-weight:600 !important; font-size:13px !important }
+  header a.instagram-btn {
+    background:var(--ocean) !important;
+    box-shadow:none !important;
+    border-radius:9px !important;
+    white-space:nowrap;
+  }
+  header a.instagram-btn:hover { background:#103f9e !important }
+  header .h-20 > div:has(#nav-search-input) { margin:0 !important; min-width:150px; max-width:245px !important }
+  #nav-search-input { border-radius:9px !important; height:40px }
+  html:not(.dark) #nav-search-input { background:var(--paper) !important }
+  @media(min-width:1120px) {
+    #mobile-menu-btn { display:none !important }
+  }
+  @media(max-width:1119px) {
+    header nav { display:none !important }
+    #mobile-menu-btn { display:flex !important }
+  }
+  @media(min-width:1120px) and (max-width:1230px) {
+    header .h-20 { gap:10px !important }
+    header nav { gap:12px !important }
+    header .h-20 > div:has(#nav-search-input) { min-width:105px }
+    header .gap-3 { gap:6px !important }
+  }
+  @media(max-width:639px) {
+    header .h-20 { gap:4px !important }
+    header .gap-3 { gap:5px !important }
+    header .site-logo-img { height:min(11vw,44px) !important }
+    body > div.bg-slate-950 > div { flex-direction:column; gap:5px !important; text-align:center }
+    body > div.bg-slate-950 > div > div { flex-wrap:wrap; justify-content:center; gap:5px 10px !important }
+    body > div.bg-slate-950 span.rounded-full { white-space:nowrap }
+  }
+
+  /* Home */
+  .store-hero {
+    background:radial-gradient(ellipse at 95% 35%,#184ea0,transparent 57%),linear-gradient(105deg,#091832,#0b2857) !important;
+    padding-block:clamp(44px,4.8vw,80px) !important;
+    border:0 !important;
+  }
+  .store-hero::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:linear-gradient(90deg,transparent,#000);
+  }
+  .store-hero .hero-glow { display:none !important }
+  .store-hero .space-y-6 > .inline-flex {
+    background:none !important; padding:0 !important; border:0 !important;
+    box-shadow:none !important; color:#c7dafa !important;
+  }
+  .store-hero .animate-ping { animation:none !important; background:#50e2c0 !important }
+  .store-hero h1 {
+    font-size:clamp(38px,3.95vw,60px) !important;
+    letter-spacing:-.038em !important; line-height:1.08 !important;
+    font-weight:700 !important; color:white !important; text-wrap:balance;
+    margin-top:20px !important;
+  }
+  .store-hero h1 .brand-line {
+    display:block; font-size:14px; letter-spacing:.17em; color:#8cc7ff !important;
+    margin-bottom:11px;
+  }
+  .store-hero h1 br { display:none }
+  .store-hero h1 .text-blue-600 { color:#91ccff !important }
+  .store-hero p {
+    font-size:16px !important; line-height:1.75 !important;
+    max-width:57ch; color:#cddcf0 !important; margin-top:20px !important;
+  }
+  .store-hero p a { color:inherit !important; text-decoration-color:#7191bc; text-underline-offset:4px }
+  .store-hero p a:hover { color:white !important }
+  .store-hero .flex-wrap > a {
+    background:white !important; color:#0c3986 !important;
+    border-radius:9px !important; box-shadow:none !important;
+    padding:0 23px !important; min-height:50px !important;
+    justify-content:center; transition:transform .2s;
+  }
+  .store-hero .flex-wrap > a:hover { transform:translateY(-2px) }
+  .store-hero .flex-wrap > a.instagram-btn {
+    color:white !important; background:#ffffff0a !important; border:1px solid #ffffff63 !important;
+  }
+  .store-hero .grid-cols-3 { border-color:#ffffff2e !important; max-width:575px }
+  .store-hero .grid-cols-3 > div > div:first-child {
+    font-size:26px !important; font-weight:700 !important; color:white !important; white-space:nowrap;
+  }
+  .store-hero .grid-cols-3 .text-xs { color:#b7cbe5 !important; line-height:1.45 !important }
+  .store-hero .max-w-md { max-width:510px !important }
+  .store-hero .glow-card {
+    background:white !important; padding:12px !important; border:0 !important;
+    border-radius:20px !important; box-shadow:0 26px 60px #0003 !important; transform:none !important;
+  }
+  .store-hero .glow-card > .mt-3 { margin:14px 0 3px !important }
+  .store-hero .glow-card .text-slate-800 { color:var(--ink) !important }
+  .store-hero .glow-card a { color:var(--ocean) !important }
+  .store-hero .glow-card img { transform:none !important }
+  @media(min-width:1024px) {
+    .store-hero .grid-cols-1 { grid-template-columns:1.15fr 1fr !important; gap:5% !important }
+    .store-hero .grid-cols-1 > div { grid-column:auto !important }
+  }
+  @media(max-width:1023px) {
+    .store-hero .grid-cols-1 { max-width:630px; margin:auto; gap:34px !important }
+  }
+  @media(max-width:639px) {
+    .store-hero { padding-block:34px !important }
+    .store-hero h1 { font-size:clamp(31px,8.8vw,42px) !important }
+    .store-hero p { font-size:14px !important }
+    .store-hero .flex-wrap { gap:10px !important }
+    .store-hero .grid-cols-3 { gap:10px !important; padding-top:16px !important }
+    .store-hero .grid-cols-3 > div > div:first-child { font-size:clamp(16px,4.8vw,22px) !important }
+    .store-hero .glow-card { padding:8px !important }
+    .store-hero .glow-card .text-xs { font-size:11px !important }
+  }
+
+  /* Page headings, catalog and service cards */
+  html:not(.dark) section.text-slate-900:not(.store-hero) {
+    background:linear-gradient(105deg,white,#eaf3ff) !important;
+    border-color:var(--line) !important;
+  }
+  section.text-slate-900:not(.store-hero) { padding-block:clamp(32px,3.5vw,56px) !important }
+  section.text-slate-900:not(.store-hero) h1, h2 {
+    letter-spacing:-.03em !important; font-weight:700 !important; line-height:1.15 !important;
+  }
+  :is(.trust-badge-card,.review-card,.product-card,.category-card,.faq-item) {
+    border-radius:15px !important; box-shadow:0 4px 14px #0a193307 !important;
+  }
+  html:not(.dark) :is(.trust-badge-card,.review-card,.product-card,.category-card,.faq-item) {
+    border:1px solid var(--line) !important; background:white !important;
+  }
+  :is(.product-card,.category-card):hover {
+    transform:translateY(-3px) !important; box-shadow:0 12px 26px #0a193314 !important;
+  }
+  .store-hero + section .trust-badge-card { border:0 !important; box-shadow:none !important }
+  #home-categories-grid .cat-img { opacity:1 !important }
+  #home-categories-grid .bg-gradient-to-t {
+    background:linear-gradient(transparent 46%,#06172ccf 84%,#06172c) !important;
+  }
+  #home-categories-grid .category-card p { font-size:13px !important }
+  .instagram-float { width:48px !important; height:48px !important; box-shadow:0 6px 14px #0a193322 !important }
+  .instagram-pulse::before { animation:none !important; background:none !important }
+  .store-hero .instagram-btn { position:relative; overflow:hidden }
+  main.py-16 { padding-block:clamp(30px,4vw,64px) !important }
+  main .rounded-3xl.bg-white { border-radius:16px !important; box-shadow:0 3px 12px #0a193308 !important }
+  html:not(.dark) main :is(.bg-slate-100,.bg-slate-50) { background-color:var(--paper) !important }
+  main a.instagram-btn { background:#a51c62 !important; box-shadow:none !important }
+  main a.instagram-btn:hover { background:#85154e !important }
+  :focus-visible { outline:3px solid #459afa !important; outline-offset:3px }
+}
