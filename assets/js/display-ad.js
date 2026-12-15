@@ -1,0 +1,18 @@
+// One manual placement on informational pages only. Never request live ads in tests.
+const placement = document.querySelector('.store-ad');
+if (placement && location.hostname === 'www.mbaccessories.store') {
+    const unit = placement.querySelector('ins');
+    const loader = document.createElement('script');
+    loader.async = true;
+    loader.crossOrigin = 'anonymous';
+    loader.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + unit.dataset.adClient;
+    loader.onload = () => {
+        placement.hidden = false;
+        // Keep fixed contact and scroll buttons clear of the advertisement.
+        new IntersectionObserver(([entry]) => {
+            document.body.classList.toggle('ad-near-controls', entry.isIntersecting);
+        }).observe(placement);
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+    };
+    document.head.append(loader);
+}

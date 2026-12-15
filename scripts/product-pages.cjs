@@ -1,8 +1,8 @@
 // Run npm run generate:products after editing the catalog or shared products.html shell.
 const fs = require('node:fs');
 const read = file => fs.readFileSync(file, 'utf8').replaceAll('\r\n','\n');
-const { PRODUCTS, STORE_CONFIG } = require('node:vm').runInNewContext(
-  read('assets/js/products-data.js') + '\n;({PRODUCTS, STORE_CONFIG})'
+const { PRODUCTS, STORE_CONFIG, CATEGORIES } = require('node:vm').runInNewContext(
+  read('assets/js/products-data.js') + '\n;({PRODUCTS, STORE_CONFIG, CATEGORIES})'
 );
 const root = 'https://www.mbaccessories.store/';
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
@@ -18,12 +18,20 @@ const footer = template.slice(end).trimEnd()+'\n';
 const originalTitle = head.match(/<title>(.*)<\/title>/)[1];
 const originalDesc = head.match(/name="description" content="(.*)"/)[1];
 fs.mkdirSync('items',{recursive:true});
+const guides = {
+  'chargers-cables': ['Fast Chargers & Data Cables','Compare USB-C, Micro USB and GaN options. Check both cable ends and the charging standard your phone supports before choosing a wattage.'],
+  'airpods-handfree': ['Wireless Earbuds & Wired Earphones','Compare Bluetooth earbuds with wired Type-C and 3.5 mm earphones. For wired models, check the audio port on your phone first.'],
+  'covers-protectors': ['9H Screen Protectors','Compare tempered glass options by phone model. Check your exact model and screen size before ordering, especially for Pro Max displays.']
+};
 const seen = new Set();
 for (const p of PRODUCTS) {
   if (!/^[a-z0-9-]+$/.test(p.id) || seen.has(p.id) || !fs.existsSync(p.image) || !(p.price > 0))
     throw Error('Invalid catalog item '+p.id);
   seen.add(p.id);
   const url = root + file(p);
+  const category = CATEGORIES.find(c=>c.id===p.category);
+  const categoryPath = p.category+'.html';
+  if (!Object.hasOwn(guides,p.category)) throw Error('Missing category route '+categoryPath);
   const image = root + p.image;
   const price = 'Rs. ' + p.price.toLocaleString('en-US');
   const title = esc(p.name + ' | MB Accessories Gujranwala');
@@ -34,8 +42,8 @@ for (const p of PRODUCTS) {
        description:p.shortDesc, offers:{'@type':'Offer',url,price:p.price,priceCurrency:'PKR',
        availability:'https://schema.org/'+(p.inStock?'InStock':'OutOfStock'),
        seller:{'@type':'MobilePhoneStore','@id':root+'#store',name:STORE_CONFIG.storeName}}},
-      {'@type':'BreadcrumbList',itemListElement:['Home','All Products',p.name].map((name,i)=>({
-        '@type':'ListItem',name,position:i+1,item:[root,root+'products.html',url][i]
+      {'@type':'BreadcrumbList',itemListElement:['Home','All Products',category.name,p.name].map((name,i)=>({
+        '@type':'ListItem',name,position:i+1,item:[root,root+'products.html',root+categoryPath,url][i]
       }))}
     ]
   };
@@ -45,7 +53,7 @@ for (const p of PRODUCTS) {
       () => '<script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>');
   const content = `<main class="max-w-6xl mx-auto px-5 py-10">
     <nav aria-label="Breadcrumb" class="text-sm mb-6 text-blue-600">
-      <a href="./">Home</a> / <a href="products.html">All Products</a>
+      <a href="./">Home</a> / <a href="products.html">All Products</a> / <a href="${categoryPath}">${esc(category.name)}</a>
     </nav>
     <article class="grid md:grid-cols-2 gap-8 lg:gap-14 items-start">
       <img class="w-full object-contain rounded-2xl bg-white p-4" style="max-height:560px" fetchpriority="high" src="${p.image}" alt="${esc(p.name)}">
@@ -75,11 +83,6 @@ const catalog = template.replace(/(id="catalog-products-container"[^>]*>)[\s\S]*
   (_,tag)=>tag+'\n'+links+'\n                    </div>');
 if(!catalog.includes(links)) throw Error('Missing product grid');
 fs.writeFileSync('products.html',catalog);
-const guides = {
-  'chargers-cables': ['Fast Chargers & Data Cables','Compare USB-C, Micro USB and GaN options. Check both cable ends and the charging standard your phone supports before choosing a wattage.'],
-  'airpods-handfree': ['Wireless Earbuds & Wired Earphones','Compare Bluetooth earbuds with wired Type-C and 3.5 mm earphones. For wired models, check the audio port on your phone first.'],
-  'covers-protectors': ['9H Screen Protectors','Compare tempered glass options by phone model. Check your exact model and screen size before ordering, especially for Pro Max displays.']
-};
 for (const [id,[name,intro]] of Object.entries(guides)) {
   const group = PRODUCTS.filter(p=>p.category===id).sort((a,b)=>a.price-b.price);
   if (!group.length) throw Error('Missing products for '+id);

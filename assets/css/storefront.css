@@ -164,3 +164,16 @@
   main a.instagram-btn:hover { background:#85154e !important }
   :focus-visible { outline:3px solid #459afa !important; outline-offset:3px }
 }
+
+/* Keep manual ads apart from navigation and fixed actions. */
+.store-ad {
+    margin: 3rem auto;
+    width: min(970px, 92%);
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: .04em;
+}
+.store-ad small { display: block; margin-bottom: 12px; }
+.store-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+.ad-near-controls :is(#floating-instagram, #back-to-top) { visibility: hidden !important; }
+@media print { .store-ad { display: none; } }

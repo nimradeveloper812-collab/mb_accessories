@@ -30,7 +30,7 @@ test('Product image opens detail page with working bag and catalog links', async
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.locator('#modal-inquiry-btn').click();
   await expect(page.locator('#modal-inquiry-btn')).toHaveText('Added');
-  await page.locator('main nav a').last().click();
+  await page.locator('main nav a[href="products.html"]').click();
   await expect(page).toHaveURL('/products.html');
   await expect(page.locator('#inquiry-bag-btn .inquiry-badge')).toHaveText('1');
 });
