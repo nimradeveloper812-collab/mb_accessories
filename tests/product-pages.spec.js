@@ -34,3 +34,19 @@ test('Product image opens detail page with working bag and catalog links', async
   await expect(page).toHaveURL('/products.html');
   await expect(page.locator('#inquiry-bag-btn .inquiry-badge')).toHaveText('1');
 });
+
+for (const id of ['chargers-cables','airpods-handfree','covers-protectors']) {
+  test(id + ' comparison page has matching links, prices and searchable metadata', async ({page}) => {
+    await page.goto('/'+id+'.html',{waitUntil:'domcontentloaded'});
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',origin+id+'.html');
+    await expect(page.locator('link[rel="icon"]').first()).toHaveAttribute('href','/assets/images/favicon-192x192.png');
+    const data = await page.evaluate(id=>PRODUCTS.filter(p=>p.category===id).sort((a,b)=>a.price-b.price),id);
+    const rows=page.locator('main li a');
+    await expect(rows).toHaveCount(data.length);
+    for (const [i,p] of data.entries()) {
+      await expect(rows.nth(i)).toHaveAttribute('href','items/'+p.id+'.html');
+      await expect(rows.nth(i)).toContainText('Rs. '+p.price.toLocaleString('en-US'));
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

@@ -75,6 +75,48 @@ const catalog = template.replace(/(id="catalog-products-container"[^>]*>)[\s\S]*
   (_,tag)=>tag+'\n'+links+'\n                    </div>');
 if(!catalog.includes(links)) throw Error('Missing product grid');
 fs.writeFileSync('products.html',catalog);
-const sitemap = read('sitemap.xml').replace(/  <url><loc>[^<]+\/items\/.*\n/g,'');
-const urls = PRODUCTS.map(p=>'  <url><loc>'+root+file(p)+'</loc></url>\n').join('');
+const guides = {
+  'chargers-cables': ['Fast Chargers & Data Cables','Compare USB-C, Micro USB and GaN options. Check both cable ends and the charging standard your phone supports before choosing a wattage.'],
+  'airpods-handfree': ['Wireless Earbuds & Wired Earphones','Compare Bluetooth earbuds with wired Type-C and 3.5 mm earphones. For wired models, check the audio port on your phone first.'],
+  'covers-protectors': ['9H Screen Protectors','Compare tempered glass options by phone model. Check your exact model and screen size before ordering, especially for Pro Max displays.']
+};
+for (const [id,[name,intro]] of Object.entries(guides)) {
+  const group = PRODUCTS.filter(p=>p.category===id).sort((a,b)=>a.price-b.price);
+  if (!group.length) throw Error('Missing products for '+id);
+  const url = root+id+'.html';
+  const title = esc(name+' in Gujranwala | MB Accessories');
+  const description = esc('Compare '+name+' from Rs. '+group[0].price.toLocaleString('en-US')+' at MB Accessories, Shop 14, Farooq Center, Gujranwala. See prices and compatibility.');
+  const graph = {'@context':'https://schema.org','@type':'CollectionPage',url,name,
+    mainEntity:{'@type':'ItemList',itemListElement:group.map((p,i)=>({
+      '@type':'ListItem',position:i+1,name:p.name,url:root+file(p)
+    }))}};
+  const page = head.replaceAll(originalTitle,title).replaceAll(originalDesc,description)
+    .replaceAll(root+'products.html',url)
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+      ()=>'<script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>');
+  const rows = group.map((p,i)=>`
+    <li><a href="${file(p)}" class="flex gap-4 items-center bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md">
+      <img src="${p.image}" alt="${esc(p.name)}" width="100" height="100" loading="${i<3?'eager':'lazy'}" class="w-20 h-24 sm:w-28 sm:h-32 object-contain rounded-lg">
+      <div class="min-w-0">
+        <h2 class="font-bold text-slate-900">${esc(p.name)}</h2>
+        <p class="my-2 text-xs text-slate-600">${esc(p.compatibility)}</p>
+        <strong class="text-blue-600">Rs. ${p.price.toLocaleString('en-US')}</strong>
+        <span class="ml-2 text-xs">${p.inStock?'In Stock':'Out of Stock'}</span>
+      </div>
+    </a></li>`).join('');
+  const content = `<main class="max-w-5xl mx-auto px-5 py-12">
+    <nav class="text-blue-600 text-sm"><a href="./">Home</a> / <a href="products.html">All Products</a></nav>
+    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-6">${esc(name)} in Gujranwala</h1>
+    <p class="text-slate-600 mt-4 max-w-3xl">${esc(intro)}</p>
+    <a class="text-blue-600 inline-block mt-3 text-sm" href="contact.html">${esc(STORE_CONFIG.address)}</a>
+    <ul class="grid md:grid-cols-2 gap-4 my-8">${rows}</ul>
+    <a class="text-blue-600 font-bold" href="products.html?category=${id}">Filter and sort products &rarr;</a>
+  </main>
+  `;
+  fs.writeFileSync(id+'.html',(page+content+footer).replace(/[ \t]+$/gm,''));
+}
+const sitemap = read('sitemap.xml').replace(/  <url><loc>[^<]+\/items\/.*\n/g,'')
+  .replace(/  <url><loc>[^<]+\/(chargers-cables|airpods-handfree|covers-protectors)\.html.*\n/g,'');
+const urls = [...Object.keys(guides).map(id=>id+'.html'),...PRODUCTS.map(file)]
+  .map(path=>'  <url><loc>'+root+path+'</loc></url>\n').join('');
 fs.writeFileSync('sitemap.xml',sitemap.replace('</urlset>',urls+'</urlset>'));
