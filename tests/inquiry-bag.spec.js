@@ -80,12 +80,8 @@ test.describe('Inquiry & Order Bag Flow', () => {
           localStorage.setItem(
             'mb_inquiry_bag',
             JSON.stringify([
-              {
-                id: 'mb-test-1',
-                name: 'Test Charger',
-                price: 1500,
-                image: 'assets/images/products/ut-star-25w-gan-dual-port-charger-ut-nf01.jpg',
-              },
+              { id: 'mb-chg-ut-nf01', name: 'Old price', price: 999 },
+              { id: 'mb-retired', name: 'Discontinued charger', price: 1500 },
             ])
           );
         }
@@ -98,6 +94,8 @@ test.describe('Inquiry & Order Bag Flow', () => {
       await expect(drawer, `#inquiry-drawer missing or closed on ${pagePath}`).toHaveCount(1);
       await expect(drawer, `#inquiry-drawer failed to open on ${pagePath}`).not.toHaveClass(/translate-x-full/);
       await expect(page.locator('#inquiry-items-container .inquiry-item')).toHaveCount(1);
+      await expect(page.locator('#inquiry-items-container')).toContainText('UT-NF01');
+      await expect(page.locator('#inquiry-total-estimate')).toContainText('1,500');
     });
   }
 });

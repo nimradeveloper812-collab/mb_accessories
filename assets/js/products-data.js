@@ -15,7 +15,7 @@ const STORE_CONFIG = {
     instagramUrl: "https://www.instagram.com/invites/contact/?utm_content=hmbraz2&avpt=17jqzjuc9wvzm",
     email: "info@mbaccessories.pk",
     address: "Shop No. 14, Farooq Center, Tehsil Road, Gujranwala, Pakistan",
-    timing: "Monday - Saturday: 12:00 AM - 11:00 PM (Sunday Closed)",
+    timing: "Monday - Saturday: 12:00 PM - 11:00 PM (Sunday Closed)",
     currency: "Rs.",
     freeDeliveryThreshold: 3000
 };
@@ -60,7 +60,7 @@ const CATEGORIES = [
         icon: "fa-solid fa-bolt",
         description: "Apple 40W Adapter, Samsung 25W PD Adapter, UT STAR 45W, 35W & 25W GaN Chargers, Adapter Kits, Fast Charging Data Cables, and premium charging gear.",
         image: "assets/images/categories/chargers-cables.jpg",
-        itemCount: 16
+        itemCount: 15
     },
     {
         id: "covers-protectors",
@@ -468,29 +468,6 @@ const PRODUCTS = [
             "Tested & Verified Quality by UT STAR"
         ],
         compatibility: "Samsung Galaxy S24, S23, S22, S21, Note 20, A-Series & all Type-C Fast Charge Devices"
-    },
-    {
-        id: "mb-chg-apple-40w-copy",
-        name: "Apple 40W Dynamic Power Adapter with 60W Max (Master Copy)",
-        category: "chargers-cables",
-        price: 2200,
-        originalPrice: 3200,
-        badge: "40W Dynamic",
-        rating: 4.7,
-        reviewsCount: 38,
-        image: "assets/images/products/apple-40w-dynamic-adapter-grade-a.jpg",
-        featured: true,
-        inStock: true,
-        shortDesc: "Apple 40W Dynamic Power Adapter with 60W Max output (Master Copy / High Quality). Fast charging Type-C port with foldable US flat prongs, suitable for everyday fast charging of iPhone and iPad.",
-        specs: [
-            "40W Dynamic Power Output with 60W Max Capability",
-            "Single USB-C High-Speed Fast Charging Port",
-            "Foldable Flat Pins Compact Travel Adapter",
-            "Built-in Surge & Over-Current Safety Protection",
-            "Smooth Matte White Finish with Precision Cutouts",
-            "High Value for Money & Reliable Daily Performance"
-        ],
-        compatibility: "iPhone 15, 14, 13, 12, 11 Series, iPad & all Type-C Devices"
     },
     {
         id: "mb-chg-ut-103",

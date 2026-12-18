@@ -6,7 +6,10 @@
  */
 
 // State Management
-let inquiryBag = JSON.parse(localStorage.getItem('mb_inquiry_bag')) || [];
+// Follow current catalog prices and drop discontinued products from saved lists.
+let inquiryBag = (JSON.parse(localStorage.getItem('mb_inquiry_bag')) || [])
+    .map(saved => PRODUCTS.find(product => product.id === saved.id))
+    .filter(Boolean);
 let activeCategoryFilter = 'all';
 let searchQuery = '';
 let currentSort = 'default';

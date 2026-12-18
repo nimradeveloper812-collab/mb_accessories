@@ -144,7 +144,7 @@ for (const [id,[name,intro]] of Object.entries(guides)) {
   fs.writeFileSync(id+'.html',(page+content+footer).replace(/[ \t]+$/gm,''));
 }
 // Omit change dates unless we have a reliable per-page modification history.
-const paths = ['', 'products.html','categories.html','contact.html','about.html','faq.html',
+const paths = ['', 'products.html','categories.html','contact.html','about.html','faq.html','ordering.html','privacy.html',
   ...Object.keys(guides).map(id=>id+'.html'), ...PRODUCTS.map(file)];
 const urls = paths.map(path=>'  <url><loc>'+root+path+'</loc></url>').join('\n');
 fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
