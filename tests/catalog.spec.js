@@ -2,13 +2,15 @@
 const { test, expect } = require('@playwright/test');
 
 test.describe('Catalog, Search, Filters, Sorting & Quick View', () => {
-  test('Home page renders all 9 categories and navigates to filtered catalog', async ({ page }) => {
+  test('Home page renders all 9 categories and opens the category guide and filtered catalog', async ({ page }) => {
     await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
 
     const categoryCards = page.locator('#home-categories-grid > a');
     await expect(categoryCards).toHaveCount(9);
 
-    await page.locator('#home-categories-grid a[href*="category=chargers-cables"]').click();
+    await page.locator('#home-categories-grid a[href="chargers-cables.html"]').click();
+    await expect(page).toHaveURL('/chargers-cables.html');
+    await page.locator('main a[href="products.html?category=chargers-cables"]').click();
     await expect(page).toHaveURL(/products\.html\?category=chargers-cables/);
     const expectedCount = await page.evaluate(
       () => PRODUCTS.filter((p) => p.category === 'chargers-cables').length

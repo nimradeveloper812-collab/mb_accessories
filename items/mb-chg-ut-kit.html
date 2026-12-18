@@ -42,10 +42,10 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
     <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Theme Initialization (Prevents FOUC) -->
     <script>
@@ -60,28 +60,7 @@
         })();
     </script>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#2563eb',
-                        'primary-dark': '#1d4ed8',
-                        cyanAccent: '#06b6d4',
-                        darkBg: '#0b0f19',
-                        darkCard: '#131b2e'
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="assets/css/utilities.css">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -269,6 +248,21 @@
         <a href="contact.html" class="block text-blue-600 text-sm">Shop No. 14, Farooq Center, Tehsil Road, Gujranwala, Pakistan</a>
       </div>
     </article>
+    <section class="mt-12 border-t border-slate-200 pt-6">
+      <h2 class="text-xl font-bold text-slate-900">Compare other Chargers &amp; Data Cables</h2>
+      <div class="grid gap-4 mt-4 md:grid-cols-3">
+        <a class="flex gap-3 p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-500" href="items/mb-cbl-ut-zf97.html">
+          <img width="64" height="80" loading="lazy" class="object-contain w-16 h-20" src="assets/images/products/ut-star-data-cable-ut-zf97.jpg" alt="">
+          <span class="text-sm font-semibold">UT STAR 67W PD Fast Charging Data Cable (UT-ZF97)<strong class="block mt-2 text-blue-600">Rs. 800</strong></span>
+        </a><a class="flex gap-3 p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-500" href="items/mb-chg-ut-103.html">
+          <img width="64" height="80" loading="lazy" class="object-contain w-16 h-20" src="assets/images/products/ut-star-35w-gan-dual-port-charger-ch-ut-103.jpg" alt="">
+          <span class="text-sm font-semibold">UT STAR 35W GaN Dual Port QC 3.0 &amp; Type-C Fast Charger (CH UT-103)<strong class="block mt-2 text-blue-600">Rs. 800</strong></span>
+        </a><a class="flex gap-3 p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-500" href="items/mb-cbl-ut-zf97-cc.html">
+          <img width="64" height="80" loading="lazy" class="object-contain w-16 h-20" src="assets/images/products/ut-star-type-c-to-c-cable-ut-zf97.jpg" alt="">
+          <span class="text-sm font-semibold">UT STAR 67W Type-C to Type-C Fast Charging Data Cable (UT-ZF97)<strong class="block mt-2 text-blue-600">Rs. 700</strong></span>
+        </a>
+      </div>
+    </section>
   </main>
   <footer class="bg-slate-950 text-slate-400 pt-16 pb-28 border-t border-slate-800 mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

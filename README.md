@@ -106,3 +106,7 @@ Full instructions are available in:
 
 ---
 Developed for **MB ACCESSORIES** by **[nimradev.site](https://nimradev.site)** (`nimra.developer.8122005@gmail.com`).
+
+## Catalog updates
+
+Run `npm ci` once. After editing catalog data, HTML or utility classes, run `npm run generate:products`. Commit generated pages, sitemap.xml and assets/css/utilities.css together. Run `npm run check:seo` to verify canonical URLs and internal links without a browser.

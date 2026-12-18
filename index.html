@@ -99,10 +99,10 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     
     <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- Theme Initialization (Prevents FOUC) -->
     <script>
@@ -117,28 +117,7 @@
         })();
     </script>
     
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#2563eb',
-                        'primary-dark': '#1d4ed8',
-                        cyanAccent: '#06b6d4',
-                        darkBg: '#0b0f19',
-                        darkCard: '#131b2e'
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Outfit"', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="assets/css/utilities.css">
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -489,7 +468,15 @@
 
             <!-- Categories Grid (Populated dynamically) -->
             <div id="home-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Dynamically populated from products-data.js -->
+                <a class="block p-5 rounded-xl bg-white border border-slate-200" href="products.html?category=lcd-touch"><strong>LCD &amp; Touch Glass</strong><span class="block text-sm mt-2">Original display panels, OLED &amp; IPS LCD screens, and OCA touch glass for iPhone, Samsung, Vivo, Oppo &amp; Redmi.</span></a>
+                <a class="block p-5 rounded-xl bg-white border border-slate-200" href="products.html?category=batteries"><strong>Batteries</strong><span class="block text-sm mt-2">100% health replacement mobile batteries with genuine cobalt cells, long backup, and zero swelling warranty.</span></a>
+                <a class="block p-5 rounded-xl bg-white border border-slate-200" href="products.html?category=charging-flex"><strong>Charging Flex &amp; Jack</strong><span class="block text-sm mt-2">Original charging sub-board flex ribbons, Type-C &amp; Micro USB charging jacks with mic and fast charging support.</span></a>
+                <a class="block p-5 rounded-xl bg-white border border-slate-200" href="airpods-handfree.html"><strong>AirPods &amp; Handfree</strong><span class="block text-sm mt-2">UT STAR MYSTIC UT PRO 2, UT STAR EMINENCE ANC Earbuds, UT STAR Type-C &amp; 3.5mm Heavy Bass Earphones, and premium audio gear.</span></a>
+                <a class="block p-5 rounded-xl bg-white border border-slate-200" href="chargers-cables.html"><strong>Chargers &amp; Data Cables</strong><span class="block text-sm mt-2">Apple 40W Adapter, Samsung 25W PD Adapter, UT STAR 45W, 35W &amp; 25W GaN Chargers, Adapter Kits, Fast Charging Data Cables, and premium charging gear.</span></a>
+                <a class="block p-5 rounded-xl bg-white border border-slate-200" href="covers-protectors.html"><strong>Mobile Covers &amp; Protectors</strong><span class="block text-sm mt-2">UT STAR USG Ultra Strong 9H Tempered Glass (All Models &amp; iPhone Pro Max Series Edition), Explosion-Proof HD Screen Protectors.</span></a>
+                <a class="block p-5 rounded-xl bg-white border border-slate-200" href="products.html?category=camera-glass"><strong>Camera Glass</strong><span class="block text-sm mt-2">Sapphire camera lens replacement glass and alloy camera ring protectors for scratchless photography.</span></a>
+                <a class="block p-5 rounded-xl bg-white border border-slate-200" href="products.html?category=power-banks"><strong>Power Banks</strong><span class="block text-sm mt-2">10,000mAh to 30,000mAh high capacity portable power banks with PD fast charge and LED battery display.</span></a>
+                <a class="block p-5 rounded-xl bg-white border border-slate-200" href="products.html?category=spare-parts"><strong>All Mobile Spare Parts</strong><span class="block text-sm mt-2">Mobile housing bodies, back glass, loud speakers, fingerprint sensors, OCA sheets, and repair tools.</span></a>
             </div>
 
             <!-- Centered CTA: Open Full Catalogue -->

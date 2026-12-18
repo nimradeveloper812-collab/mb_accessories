@@ -383,7 +383,7 @@ function renderHomeCategories() {
     if (!container) return;
 
     container.innerHTML = CATEGORIES.map((cat, idx) => `
-        <a href="products.html?category=${cat.id}" class="category-card glow-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-blue-400 transition-all duration-300 reveal stagger-${(idx % 6) + 1}">
+        <a href="${cat.itemCount ? cat.id + '.html' : 'products.html?category=' + cat.id}" class="category-card glow-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-blue-400 transition-all duration-300 reveal stagger-${(idx % 6) + 1}">
             <!-- Image Area with Badges -->
             <div class="relative h-44 w-full bg-slate-900 overflow-hidden">
                 <img src="${cat.image}" alt="${cat.name}" loading="lazy" class="cat-img w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
@@ -407,10 +407,10 @@ function renderHomeCategories() {
                 <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${cat.description}</p>
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                     <span class="text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center gap-1.5 transition">
-                        <span>Browse Products</span>
+                        <span>${cat.itemCount ? 'Compare prices' : 'Check availability'}</span>
                         <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
                     </span>
-                    ${cat.itemCount > 0 ? `
+                    ${PRODUCTS.some(p => p.category === cat.id && p.inStock) ? `
                         <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
                             <i class="fa-solid fa-circle-check text-[10px]"></i> In Stock
                         </span>
@@ -765,7 +765,7 @@ function renderAllCategoriesPage() {
 
                 <!-- Action Button -->
                 <div class="mt-6 pt-4 border-t border-slate-100">
-                    <a href="${sampleItems.length > 0 ? `products.html?category=${cat.id}` : INSTAGRAM_URL}" ${sampleItems.length === 0 ? `target="_blank" rel="noopener noreferrer"` : ''} class="w-full ${sampleItems.length > 0 ? 'bg-slate-900 group-hover:bg-blue-600' : 'instagram-btn'} text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition duration-300 shadow-sm active:scale-98">
+                    <a href="${sampleItems.length > 0 ? cat.id + '.html' : INSTAGRAM_URL}" ${sampleItems.length === 0 ? `target="_blank" rel="noopener noreferrer"` : ''} class="w-full ${sampleItems.length > 0 ? 'bg-slate-900 group-hover:bg-blue-600' : 'instagram-btn'} text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition duration-300 shadow-sm active:scale-98">
                         <span>${sampleItems.length > 0 ? `View All ${cat.name}` : `Inquire on Instagram`}</span>
                         <i class="${sampleItems.length > 0 ? 'fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1' : 'fa-brands fa-instagram text-sm'} transition-transform"></i>
                     </a>

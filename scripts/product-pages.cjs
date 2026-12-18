@@ -36,6 +36,9 @@ for (const p of PRODUCTS) {
   const price = 'Rs. ' + p.price.toLocaleString('en-US');
   const title = esc(p.name + ' | MB Accessories Gujranwala');
   const desc = esc(p.name + ' for ' + price + ' at MB Accessories, Farooq Center, Gujranwala. Check specifications and compatibility.');
+  // Keep comparisons useful even when a visitor enters from a product search.
+  const related = PRODUCTS.filter(x => x.category === p.category && x.id !== p.id)
+    .sort((a,b) => Math.abs(a.price-p.price)-Math.abs(b.price-p.price)).slice(0,3);
   const graph = {
     '@context':'https://schema.org', '@graph':[
       {'@type':'Product', '@id':url+'#product', url, name:p.name, image, sku:p.id,
@@ -74,9 +77,31 @@ for (const p of PRODUCTS) {
         <a href="contact.html" class="block text-blue-600 text-sm">${esc(STORE_CONFIG.address)}</a>
       </div>
     </article>
+    ${related.length ? `<section class="mt-12 border-t border-slate-200 pt-6">
+      <h2 class="text-xl font-bold text-slate-900">Compare other ${esc(category.name)}</h2>
+      <div class="grid gap-4 mt-4 md:grid-cols-3">
+        ${related.map(x=>`<a class="flex gap-3 p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-500" href="${file(x)}">
+          <img width="64" height="80" loading="lazy" class="object-contain w-16 h-20" src="${x.image}" alt="">
+          <span class="text-sm font-semibold">${esc(x.name)}<strong class="block mt-2 text-blue-600">Rs. ${x.price.toLocaleString('en-US')}</strong></span>
+        </a>`).join('')}
+      </div>
+    </section>` : ''}
   </main>
   `;
   fs.writeFileSync(file(p),(page+content+footer).replace(/[ \t]+$/gm,''));
+}
+// Provide links before the interactive category cards load.
+for (const [path,id] of [['index.html','home-categories-grid'],['categories.html','all-categories-container']]) {
+  const html = read(path);
+  const start = html.indexOf('id="'+id+'"');
+  const open = html.indexOf('>',start);
+  const close = html.indexOf('</div>',open);
+  if(start<0 || open<0 || close<0) throw Error('Missing category grid in '+path);
+  const cards = CATEGORIES.map(c=>{
+    const target = c.itemCount ? c.id+'.html' : 'products.html?category='+c.id;
+    return `<a class="block p-5 rounded-xl bg-white border border-slate-200" href="${target}"><strong>${esc(c.name)}</strong><span class="block text-sm mt-2">${esc(c.description)}</span></a>`;
+  });
+  fs.writeFileSync(path,html.slice(0,open+1)+'\n                '+cards.join('\n                ')+'\n            '+html.slice(close));
 }
 const links = PRODUCTS.map(p=>`<a class="block p-4 bg-white rounded-xl" href="${file(p)}">${esc(p.name)}</a>`).join('\n');
 const catalog = template.replace(/(id="catalog-products-container"[^>]*>)[\s\S]*?<\/div>/,
@@ -118,8 +143,12 @@ for (const [id,[name,intro]] of Object.entries(guides)) {
   `;
   fs.writeFileSync(id+'.html',(page+content+footer).replace(/[ \t]+$/gm,''));
 }
-const sitemap = read('sitemap.xml').replace(/  <url><loc>[^<]+\/items\/.*\n/g,'')
-  .replace(/  <url><loc>[^<]+\/(chargers-cables|airpods-handfree|covers-protectors)\.html.*\n/g,'');
-const urls = [...Object.keys(guides).map(id=>id+'.html'),...PRODUCTS.map(file)]
-  .map(path=>'  <url><loc>'+root+path+'</loc></url>\n').join('');
-fs.writeFileSync('sitemap.xml',sitemap.replace('</urlset>',urls+'</urlset>'));
+// Omit change dates unless we have a reliable per-page modification history.
+const paths = ['', 'products.html','categories.html','contact.html','about.html','faq.html',
+  ...Object.keys(guides).map(id=>id+'.html'), ...PRODUCTS.map(file)];
+const urls = paths.map(path=>'  <url><loc>'+root+path+'</loc></url>').join('\n');
+fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`);
