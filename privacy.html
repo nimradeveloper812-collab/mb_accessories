@@ -17,13 +17,38 @@
 <main>
   <a href="/">MB ACCESSORIES</a>
   <h1>Privacy &amp; advertising</h1>
-  <p>Updated 15 December 2026</p>
+  <p>Updated 19 December 2026</p>
   <h2>Browsing and inquiries</h2>
   <p>Your browser saves your theme and inquiry list in local storage. You can remove items from your list or clear site data in your browser. Our hosting provider, Vercel, receives request information such as your IP address, browser and requested page to deliver and protect this site.</p>
   <p>When you prepare an inquiry, the site may copy your message to your clipboard and open Instagram. Review it before sending. The store uses the details you send to answer questions and arrange orders. Instagram handles messages under its own privacy policy.</p>
   <h2>Advertising and cookies</h2>
   <p>We use Google AdSense on selected pages. Google and other advertising partners may use cookies, web beacons, IP addresses and device identifiers to serve and measure ads and prevent fraud. Advertising cookies may enable Google and its partners to tailor ads based on visits to this and other websites.</p>
   <p>Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data on partner sites</a>. You can adjust personalised advertising in <a href="https://myadcenter.google.com/">My Ad Center</a>, manage other vendors at <a href="https://optout.aboutads.info/">YourAdChoices</a> or block cookies in browser settings.</p>
+  <h2>Advertising on this browser</h2>
+  <p>Turn off Google ads on this site to stop new ad requests when you next load a page. Reload any pages already open. This preference is saved in this browser until you change it or clear site data. It does not delete existing cookies or change your Google account.</p>
+  <label><input type="checkbox" id="disable-ads" disabled> Turn off Google ads on this site</label>
+  <p role="status" id="ad-status"></p>
+  <script>
+    const choice = document.getElementById('disable-ads');
+    const notice = document.getElementById('ad-status');
+    function syncChoice(save) {
+      try {
+        if (save) {
+          if (choice.checked) localStorage.setItem('mb-disable-ads', 'yes');
+          else localStorage.removeItem('mb-disable-ads');
+        }
+        choice.checked = localStorage.getItem('mb-disable-ads') === 'yes';
+        choice.disabled = false;
+        notice.textContent = choice.checked ? 'Google ads are turned off here.' : 'Google ads may be shown on selected pages.';
+      } catch {
+        choice.disabled = true;
+        notice.textContent = 'Unable to save preferences. Check your browser storage settings.';
+      }
+    }
+    syncChoice(false);
+    choice.addEventListener('change', () => syncChoice(true));
+    window.addEventListener('pageshow', () => syncChoice(false));
+  </script>
   <h2>Other services</h2>
   <p>Google Maps, font providers and delivery networks may receive your IP address and browser information when loading maps, fonts and site resources.</p>
   <h2>Contact</h2>

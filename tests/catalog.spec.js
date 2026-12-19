@@ -52,7 +52,8 @@ test.describe('Catalog, Search, Filters, Sorting & Quick View', () => {
     // Filter by an empty category shows fallback state and View All recovers
     await page.locator('#catalog-categories-bar button[data-cat="batteries"]').click();
     await expect(page.locator('#catalog-products-container .product-card')).toHaveCount(0);
-    await expect(page.locator('#catalog-products-container')).toContainText('Fresh Stock Available on Instagram');
+    await expect(page.locator('#catalog-products-container')).toContainText('Check availability for Batteries');
+    await expect(page.locator('#catalog-products-container')).toContainText('battery part number');
     await page.getByRole('button', { name: 'View All Products' }).click();
     await expect(page.locator('#catalog-products-container .product-card')).toHaveCount(totalProducts);
 

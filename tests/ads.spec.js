@@ -22,4 +22,17 @@ test('manual ads load only on selected pages and avoid floating controls',async(
     expect(await page.evaluate(()=>window.adsbygoogle.length)).toBe(1);
   }
   expect(requests).toBe(3);
+  await page.goto(origin+'/privacy.html');
+  await page.getByLabel('Turn off Google ads on this site').check();
+  await page.reload();
+  await expect(page.getByRole('checkbox')).toBeChecked();
+  await page.goto(origin+'/index.html');
+  await expect(page.locator('.store-ad')).toBeHidden();
+  await expect(page.locator('script[src*="adsbygoogle.js"]')).toHaveCount(0);
+  expect(requests).toBe(3);
+  await page.goto(origin+'/privacy.html');
+  await page.getByRole('checkbox').uncheck();
+  await page.goto(origin+'/faq.html');
+  await expect(page.locator('.store-ad')).toBeVisible();
+  expect(requests).toBe(4);
 });

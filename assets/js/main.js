@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initInstagramTooltip();
     initBackToTop();
     initButtonShimmer();
-    
+
     // Page-specific initializers
     if (document.getElementById('home-categories-grid')) {
         renderHomeCategories();
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderFeaturedProducts();
         initHomeFilterPills();
     }
-    
+
     if (document.getElementById('catalog-products-container')) {
         initCatalogPage();
     }
@@ -288,8 +288,8 @@ function initNavbarScroll() {
    Product Card Generator (Reusable HTML Template with Motion Stagger)
    ========================================================================== */
 function createProductCardHTML(product, index = 0) {
-    const discountPercent = product.originalPrice 
-        ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) 
+    const discountPercent = product.originalPrice
+        ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
         : 0;
 
     const inBag = inquiryBag.some(item => item.id === product.id);
@@ -324,14 +324,9 @@ function createProductCardHTML(product, index = 0) {
         <!-- Product Content -->
         <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
-                <!-- Category & Rating -->
+                <!-- Category -->
                 <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
                     <span class="uppercase tracking-wider font-semibold text-blue-600">${formatCategoryName(product.category)}</span>
-                    <div class="flex items-center gap-1 text-amber-500 font-bold">
-                        <i class="fa-solid fa-star text-[11px]"></i>
-                        <span>${product.rating}</span>
-                        <span class="text-slate-400 font-normal">(${product.reviewsCount})</span>
-                    </div>
                 </div>
 
                 <!-- Title -->
@@ -391,7 +386,7 @@ function renderHomeCategories() {
             <div class="relative h-44 w-full bg-slate-900 overflow-hidden">
                 <img src="${cat.image}" alt="${cat.name}" loading="lazy" class="cat-img w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-                
+
                 <!-- Floating Icon Badge -->
                 <div class="absolute top-3.5 left-3.5 w-11 h-11 rounded-xl bg-blue-600/90 text-white backdrop-blur-md flex items-center justify-center text-lg shadow-lg group-hover:scale-105 group-hover:-translate-y-0.5 transition-transform duration-300">
                     <i class="${cat.icon}"></i>
@@ -649,7 +644,7 @@ function applyCatalogFilters() {
 
     // Filter by Search
     if (searchQuery) {
-        filtered = filtered.filter(p => 
+        filtered = filtered.filter(p =>
             p.name.toLowerCase().includes(searchQuery) ||
             p.shortDesc.toLowerCase().includes(searchQuery) ||
             (p.compatibility && p.compatibility.toLowerCase().includes(searchQuery))
@@ -661,8 +656,6 @@ function applyCatalogFilters() {
         filtered.sort((a, b) => a.price - b.price);
     } else if (currentSort === 'price-high') {
         filtered.sort((a, b) => b.price - a.price);
-    } else if (currentSort === 'rating') {
-        filtered.sort((a, b) => b.rating - a.rating);
     } else if (currentSort === 'name-az') {
         filtered.sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -685,14 +678,23 @@ function applyCatalogFilters() {
     if (filtered.length === 0) {
         const catObj = CATEGORIES.find(c => c.id === activeCategoryFilter);
         const catName = catObj ? catObj.name : 'Accessories';
+        const inquiryTips = {
+            'lcd-touch': 'Tell us the model number and whether the image, touch response or outer glass is affected.',
+            batteries: 'Share the phone model and, if known, the battery part number. Ask about coverage before ordering.',
+            'charging-flex': 'Specify the phone model, charging port and whether you need a socket or the entire charging board.',
+            'camera-glass': 'Tell us the model and which rear lens needs glass. Mention if you need the surrounding ring too.',
+            'power-banks': 'Include the devices you need to charge, the cable connectors and how many ports you need.',
+            'spare-parts': 'Send the model number and part name. Leave IMEI and serial numbers out of any photos.'
+        };
         container.innerHTML = `
             <div class="col-span-full bg-white rounded-3xl p-10 sm:p-14 text-center border border-slate-200/90 shadow-sm">
                 <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 mx-auto flex items-center justify-center text-2xl mb-4 border border-blue-100">
                     <i class="fa-solid fa-boxes-packing"></i>
                 </div>
-                <h3 class="text-xl font-black text-slate-900">Fresh Stock Available on Instagram for ${catName}</h3>
+                <h3 class="text-xl font-black text-slate-900">${searchQuery ? 'No matching products' : 'Check availability for ' + catName}</h3>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1.5 max-w-lg mx-auto leading-relaxed">
-                    We have ready stock available at our Farooq Center, Gujranwala shop! Contact MB_ accessories on Instagram to get instant live photos, model compatibility, and wholesale/retail rates.
+                    ${searchQuery ? 'Try a shorter model name or clear your filters.' : inquiryTips[activeCategoryFilter] || 'No items listed online.'}
+                    Contact the shop on Instagram to confirm stock and price.
                 </p>
                 <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" class="px-6 py-3 instagram-btn text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-2">
@@ -728,7 +730,7 @@ function renderAllCategoriesPage() {
             <div class="relative h-52 w-full bg-slate-900 overflow-hidden">
                 <img src="${cat.image}" alt="${cat.name}" loading="lazy" class="cat-img w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-                
+
                 <div class="absolute top-4 left-4 w-12 h-12 rounded-2xl bg-blue-600 text-white backdrop-blur-md flex items-center justify-center text-xl shadow-lg group-hover:scale-105 group-hover:-translate-y-0.5 transition-transform duration-300">
                     <i class="${cat.icon}"></i>
                 </div>
@@ -760,7 +762,7 @@ function renderAllCategoriesPage() {
                             <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Inventory Status:</span>
                             <div class="py-2 flex items-center gap-2 text-xs text-amber-600 font-medium">
                                 <i class="fa-solid fa-clock-rotate-left text-[11px]"></i>
-                                <span>Fresh stock arriving soon — Inquire on Instagram</span>
+                                <span>Ask on Instagram about stock and pricing</span>
                             </div>
                         `}
                     </div>
@@ -795,8 +797,8 @@ function openQuickView(productId) {
     }
 
     const inBag = inquiryBag.some(item => item.id === product.id);
-    const discountPercent = product.originalPrice 
-        ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) 
+    const discountPercent = product.originalPrice
+        ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
         : 0;
 
     modal.innerHTML = `
@@ -818,19 +820,6 @@ function openQuickView(productId) {
                 <div>
                     <span class="text-xs uppercase font-bold tracking-wider text-blue-600">${formatCategoryName(product.category)}</span>
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 leading-snug">${product.name}</h2>
-                    
-                    <!-- Rating & Reviews -->
-                    <div class="flex items-center gap-2 mt-2 text-xs">
-                        <div class="flex text-amber-500">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star-half-stroke"></i>
-                        </div>
-                        <span class="font-bold text-slate-800">${product.rating}</span>
-                        <span class="text-slate-400">(${product.reviewsCount} customer reviews)</span>
-                    </div>
 
                     <!-- Price -->
                     <div class="mt-4 flex items-baseline gap-3">
@@ -886,12 +875,12 @@ function openQuickView(productId) {
 function closeQuickView() {
     const modal = document.getElementById('quick-view-modal');
     if (!modal) return;
-    
+
     const content = modal.querySelector('.modal-content');
     const backdrop = modal.querySelector('.modal-backdrop');
     if (content) content.classList.add('closing');
     if (backdrop) backdrop.classList.add('closing');
-    
+
     setTimeout(() => {
         if (modal) modal.remove();
         document.body.style.overflow = '';
@@ -933,7 +922,7 @@ function toggleInquiryBag(productId) {
 
     localStorage.setItem('mb_inquiry_bag', JSON.stringify(inquiryBag));
     updateBagBadge();
-    
+
     // Refresh current card state
     document.querySelectorAll(`[data-product-id="${productId}"]`).forEach(card => {
         const inBag = inquiryBag.some(item => item.id === productId);
@@ -1039,7 +1028,7 @@ function renderInquiryDrawerItems() {
     }).join('');
 
     if (totalElem) totalElem.textContent = `${STORE_CONFIG.currency} ${total.toLocaleString()}`;
-    
+
     if (instagramBtn) {
         instagramBtn.classList.remove('opacity-50', 'pointer-events-none');
         instagramBtn.href = INSTAGRAM_URL;
@@ -1156,7 +1145,7 @@ function initContactForm() {
         const message = form.elements['message'] ? form.elements['message'].value : '';
 
         const igText = `Assalam-o-Alaikum MB Accessories!\n\nMy name is ${name} (${phone}).\nMessage: ${message}`;
-        
+
         openInstagram(igText);
         showToast('Inquiry copied! Opening MB_ accessories on Instagram...');
         form.reset();
@@ -1179,7 +1168,6 @@ function initScrollReveal() {
 
     const selectors = [
         '.trust-badge-card',
-        '.review-card',
         '.pillar-card',
         '.faq-card',
         '#home-categories-grid > a',
