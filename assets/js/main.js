@@ -43,6 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
     initFloatingInstagram();
     initInstagramTooltip();
     initBackToTop();
+
+    // Keep fixed shortcuts clear of the footer links on narrow screens.
+    const footer = document.querySelector('footer');
+    if (footer && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            document.body.classList.toggle('footer-in-view', entry.isIntersecting);
+        }, {rootMargin: '0px 0px -12px'}).observe(footer);
+    }
     initButtonShimmer();
 
     // Page-specific initializers
@@ -1140,7 +1148,6 @@ function initScrollReveal() {
         '.faq-card',
         '#home-categories-grid > a',
         '#all-categories-container > div',
-        'footer .grid > div'
     ];
 
     const targets = document.querySelectorAll(selectors.join(', '));
