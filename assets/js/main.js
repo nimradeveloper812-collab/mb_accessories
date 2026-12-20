@@ -261,7 +261,7 @@ function initNavbar() {
                 e.preventDefault();
                 const term = navSearchInput.value.trim();
                 if (term) {
-                    window.location.href = `products.html?search=${encodeURIComponent(term)}`;
+                    window.location.href = new URL(`products.html?search=${encodeURIComponent(term)}`, document.baseURI).href;
                 }
             }
         });
@@ -376,48 +376,27 @@ function formatCategoryName(catId) {
 /* ==========================================================================
    Home Page Renderers
    ========================================================================== */
+// Position in the three-column category illustration sheet.
+const departmentArt = {
+    'airpods-handfree': 0, 'chargers-cables': 1, 'covers-protectors': 2,
+    'lcd-touch': 3, batteries: 4, 'charging-flex': 5,
+    'camera-glass': 6, 'power-banks': 7, 'spare-parts': 8
+};
+
+function departmentImage(id) {
+    const cell = departmentArt[id];
+    return `<span aria-hidden="true" class="department-art" style="background-position:${cell % 3 * 50}% ${Math.floor(cell / 3) * 50}%"></span>`;
+}
+
 function renderHomeCategories() {
     const container = document.getElementById('home-categories-grid');
-    if (!container) return;
-
-    container.innerHTML = CATEGORIES.map((cat, idx) => `
-        <a href="${cat.itemCount ? cat.id + '.html' : 'products.html?category=' + cat.id}" class="category-card glow-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-blue-400 transition-all duration-300 reveal stagger-${(idx % 6) + 1}">
-            <!-- Image Area with Badges -->
-            <div class="relative h-44 w-full bg-slate-900 overflow-hidden">
-                <img src="${cat.image}" alt="${cat.name}" loading="lazy" class="cat-img w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-
-                <!-- Floating Icon Badge -->
-                <div class="absolute top-3.5 left-3.5 w-11 h-11 rounded-xl bg-blue-600/90 text-white backdrop-blur-md flex items-center justify-center text-lg shadow-lg group-hover:scale-105 group-hover:-translate-y-0.5 transition-transform duration-300">
-                    <i class="${cat.icon}"></i>
-                </div>
-
-                <!-- Category Name on Image -->
-                <div class="absolute bottom-3 left-4 right-4">
-                    <h4 class="font-extrabold text-white text-lg tracking-tight group-hover:text-cyan-300 transition">
-                        ${cat.name}
-                    </h4>
-                </div>
-            </div>
-
-            <!-- Content Area -->
-            <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${cat.description}</p>
-                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span class="text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center gap-1.5 transition">
-                        <span>${cat.itemCount ? 'Compare prices' : 'Check availability'}</span>
-                        <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
-                    </span>
-                    ${PRODUCTS.some(p => p.category === cat.id && p.inStock) ? `
-                        <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
-                            <i class="fa-solid fa-circle-check text-[10px]"></i> In Stock
-                        </span>
-                    ` : `
-                        <span class="text-[11px] text-amber-600 font-semibold flex items-center gap-1">
-                            <i class="fa-solid fa-clock-rotate-left text-[10px]"></i> Inquire Stock
-                        </span>
-                    `}
-                </div>
+    const ordered = [...CATEGORIES].sort((a,b) => departmentArt[a.id] - departmentArt[b.id]);
+    container.innerHTML = ordered.map(cat => `
+        <a class="department" href="${cat.itemCount ? cat.id + '.html' : 'products.html?category=' + cat.id}">
+            ${departmentImage(cat.id)}
+            <div>
+                <h3>${cat.name}</h3>
+                <span>${cat.itemCount ? 'Compare prices' : 'Check availability'} <b aria-hidden="true">→</b></span>
             </div>
         </a>
     `).join('');
@@ -726,22 +705,11 @@ function renderAllCategoriesPage() {
 
         return `
         <div class="category-card glow-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-400 transition-all duration-300 flex flex-col justify-between reveal stagger-${(idx % 6) + 1}">
-            <!-- Top Image Banner -->
-            <div class="relative h-52 w-full bg-slate-900 overflow-hidden">
-                <img src="${cat.image}" alt="${cat.name}" loading="lazy" class="cat-img w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-
-                <div class="absolute top-4 left-4 w-12 h-12 rounded-2xl bg-blue-600 text-white backdrop-blur-md flex items-center justify-center text-xl shadow-lg group-hover:scale-105 group-hover:-translate-y-0.5 transition-transform duration-300">
-                    <i class="${cat.icon}"></i>
-                </div>
-
-                <div class="absolute bottom-4 left-5 right-5">
-                    <span class="text-[11px] uppercase font-bold text-cyan-400 tracking-wider">MB_ accessories Shop</span>
-                    <h3 class="text-2xl font-black text-white mt-0.5 tracking-tight">${cat.name}</h3>
-                </div>
+            <div class="department-head">
+                ${departmentImage(cat.id)}
+                <h3>${cat.name}</h3>
             </div>
-
-            <!-- Content Area -->
+                        <!-- Content Area -->
             <div class="p-6 flex-1 flex flex-col justify-between">
                 <div>
                     <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">${cat.description}</p>

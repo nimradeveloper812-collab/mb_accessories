@@ -39,13 +39,8 @@
     <!-- Structured Data (Product & BreadcrumbList) -->
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","@id":"https://www.mbaccessories.store/items/mb-chg-ut-kit.html#product","url":"https://www.mbaccessories.store/items/mb-chg-ut-kit.html","name":"UT STAR Fast Charging Power Adapter Kit with Type-C Cable","image":"https://www.mbaccessories.store/assets/images/products/ut-star-power-adapter-kit-type-c.jpg","sku":"mb-chg-ut-kit","description":"UT STAR Power Adapter Kit with Fast Charging Wall Charger and matching 1-meter USB to Type-C data cable. Features sleek white minimal casing, flat prongs, smart IC protection, and reliable daily charging performance.","offers":{"@type":"Offer","url":"https://www.mbaccessories.store/items/mb-chg-ut-kit.html","price":800,"priceCurrency":"PKR","availability":"https://schema.org/InStock","seller":{"@type":"MobilePhoneStore","@id":"https://www.mbaccessories.store/#store","name":"MB ACCESSORIES"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"Home","position":1,"item":"https://www.mbaccessories.store/"},{"@type":"ListItem","name":"All Products","position":2,"item":"https://www.mbaccessories.store/products.html"},{"@type":"ListItem","name":"Chargers & Data Cables","position":3,"item":"https://www.mbaccessories.store/chargers-cables.html"},{"@type":"ListItem","name":"UT STAR Fast Charging Power Adapter Kit with Type-C Cable","position":4,"item":"https://www.mbaccessories.store/items/mb-chg-ut-kit.html"}]}]}</script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preload" href="assets/webfonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/icons.min.css">
 
     <!-- Theme Initialization (Prevents FOUC) -->
     <script>
@@ -72,27 +67,13 @@
 <body class="bg-white text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
 
     <!-- Top Announcement Bar -->
-    <div class="bg-slate-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 bg-blue-500/20 text-blue-400 font-semibold px-2 py-0.5 rounded-full text-[11px]">
-                    <i class="fa-solid fa-bolt text-[10px]"></i> CATALOG
-                </span>
-                <span>Mobile Accessories &amp; Spare Parts Across Pakistan</span>
-            </div>
-            <div class="flex items-center gap-5 text-[11px]">
-                <a href="tel:03044614270" class="hover:text-blue-400 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-phone text-blue-400"></i> 0304-4614270 (Muhammad Basil)
-                </a>
-                <span class="text-slate-600">|</span>
-                <span class="flex items-center gap-1.5">
-                    <i class="fa-regular fa-clock text-blue-400"></i> 12:00 PM - 11:00 PM
-                </span>
-            </div>
+    <div class="shop-strip">
+        <div>
+            <a href="contact.html"><i class="fa-solid fa-location-dot"></i> Shop 14, Farooq Center, Gujranwala</a>
+            <span><i class="fa-regular fa-clock"></i> Mon–Sat &nbsp; 12 pm – 11 pm</span>
+            <a href="tel:03044614270"><i class="fa-solid fa-phone"></i> 0304-4614270</a>
         </div>
     </div>
-
-    <!-- Main Header / Navigation (Clean White) -->
     <header class="glass-nav sticky top-0 z-40 transition-all bg-white/95 border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
@@ -104,12 +85,17 @@
             <!-- Navigation Links -->
             <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
                 <a href="./" class="hover:text-blue-600 transition">Home</a>
-                <a href="products.html" class="text-blue-600 font-bold hover:text-blue-700 transition">All Products</a>
+                <a href="products.html" aria-current="page" class="text-blue-600 font-bold hover:text-blue-700 transition">All Products</a>
                 <a href="categories.html" class="hover:text-blue-600 transition">Categories</a>
                 <a href="about.html" class="hover:text-blue-600 transition">About Us</a>
                 <a href="faq.html" class="hover:text-blue-600 transition">Warranty & FAQ</a>
                 <a href="contact.html" class="hover:text-blue-600 transition">Contact</a>
             </nav>
+
+            <div class="shop-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="nav-search-input" type="search" aria-label="Search products" placeholder="Search products...">
+            </div>
 
             <!-- Action Buttons -->
             <div class="flex items-center gap-3">
@@ -119,8 +105,8 @@
                     <i class="fa-solid fa-sun text-sm theme-icon-sun hidden"></i>
                 </button>
 
-                <button id="inquiry-bag-btn" class="relative bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-full border border-slate-200 transition flex items-center justify-center" title="View Inquiry Bag">
-                    <i class="fa-solid fa-clipboard-list text-sm"></i>
+                <button id="inquiry-bag-btn" aria-label="View inquiry bag" class="relative bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-full border border-slate-200 transition flex items-center justify-center" title="View Inquiry Bag">
+                    <i class="fa-solid fa-bag-shopping text-sm"></i>
                     <span class="inquiry-badge hidden absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">0</span>
                 </button>
 
@@ -129,7 +115,7 @@
                     <span>Instagram Order</span>
                 </a>
 
-                <button id="mobile-menu-btn" class="md:hidden text-slate-700 hover:text-blue-600 p-2 text-xl focus:outline-none">
+                <button id="mobile-menu-btn" aria-label="Open navigation" class="md:hidden text-slate-700 hover:text-blue-600 p-2 text-xl focus:outline-none">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
@@ -142,7 +128,7 @@
         <div>
             <div class="flex items-center justify-between pb-6 border-b border-slate-800">
                 <img src="assets/images/logo-white.svg" alt="MB ACCESSORIES" class="h-9 w-auto">
-                <button id="mobile-menu-close" class="text-slate-400 hover:text-white text-xl">
+                <button id="mobile-menu-close" aria-label="Close navigation" class="text-slate-400 hover:text-white text-xl">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -203,7 +189,7 @@
                     <p class="text-[11px] text-slate-400">Send items directly on Instagram</p>
                 </div>
             </div>
-            <button id="inquiry-drawer-close" class="text-slate-400 hover:text-white text-lg">
+            <button id="inquiry-drawer-close" aria-label="Close inquiry bag" class="text-slate-400 hover:text-white text-lg">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
