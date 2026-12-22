@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://www.mbaccessories.store/</loc></url>
   <url><loc>https://www.mbaccessories.store/products.html</loc></url>
   <url><loc>https://www.mbaccessories.store/categories.html</loc></url>
@@ -11,26 +11,26 @@
   <url><loc>https://www.mbaccessories.store/chargers-cables.html</loc></url>
   <url><loc>https://www.mbaccessories.store/airpods-handfree.html</loc></url>
   <url><loc>https://www.mbaccessories.store/covers-protectors.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-tws-ut-1001.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-tws-ut-pro2.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-hf-ut-hl03.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-hf-ut-hl02.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-tws-vesper-ibex-d2.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-zf97.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-zf97-cc.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-zf98.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-u010.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-zf99.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-zf01.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-99.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-chg-apple-40w.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-chg-apple-40w-pro.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-chg-apple-40w-lite.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-chg-sam-25w.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-chg-ut-103.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-chg-ut-kit.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-chg-ut-45w.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-chg-ut-nf01.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-prt-ut-usg9h.html</loc></url>
-  <url><loc>https://www.mbaccessories.store/items/mb-prt-ut-usg9h-promax.html</loc></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-tws-ut-1001.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-eminence-tws-earbuds-ut-1001.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-tws-ut-pro2.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-mystic-ut-pro-2-anc-earbuds.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-hf-ut-hl03.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-heavy-bass-type-c-earphone-hl-03.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-hf-ut-hl02.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-heavy-bass-3-5mm-earphone-hl-02.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-tws-vesper-ibex-d2.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-vesper-ibex-d2-tws-earbuds.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-zf97.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-data-cable-ut-zf97.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-zf97-cc.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-type-c-to-c-cable-ut-zf97.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-zf98.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-usb-to-type-c-cable-ut-zf98.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-u010.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-2-4a-type-c-cable-u010.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-zf99.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-usb-to-micro-cable-ut-zf99.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-zf01.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-27w-type-c-cable-ut-zf01.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-cbl-ut-99.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-3-4a-micro-cable-ut99.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-chg-apple-40w.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/apple-40w-dynamic-power-adapter.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-chg-apple-40w-pro.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/apple-40w-premium-6000.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-chg-apple-40w-lite.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/apple-40w-budget-2000.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-chg-sam-25w.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/samsung-25w-pd-adapter-type-c.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-chg-ut-103.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-35w-gan-dual-port-charger-ch-ut-103.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-chg-ut-kit.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-power-adapter-kit-type-c.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-chg-ut-45w.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-45w-gan-dual-port-charger.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-chg-ut-nf01.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-25w-gan-dual-port-charger-ut-nf01.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-prt-ut-usg9h.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-usg-ultra-strong-9h-tempered-glass.jpg</image:loc></image:image></url>
+  <url><loc>https://www.mbaccessories.store/items/mb-prt-ut-usg9h-promax.html</loc><image:image><image:loc>https://www.mbaccessories.store/assets/images/products/ut-star-usg-ultra-strong-9h-glass-iphone-pro-max.jpg</image:loc></image:image></url>
 </urlset>

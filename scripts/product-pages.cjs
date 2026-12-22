@@ -23,6 +23,87 @@ const guides = {
   'airpods-handfree': ['Wireless Earbuds & Wired Earphones','Compare Bluetooth earbuds with wired Type-C and 3.5 mm earphones. For wired models, check the audio port on your phone first.'],
   'covers-protectors': ['9H Screen Protectors','Compare tempered glass options by phone model. Check your exact model and screen size before ordering, especially for Pro Max displays.']
 };
+const buyingGuides = {
+  "chargers-cables": [
+    "Which charging cable fits your adapter?",
+    [
+      [
+        "USB-A to USB-C",
+        "For a rectangular USB port on the adapter and an oval Type-C port on your phone, check the UT-ZF98.",
+        "mb-cbl-ut-zf98"
+      ],
+      [
+        "USB-C to USB-C",
+        "For two oval ports, compare the Type-C to Type-C UT-ZF97. Actual charging speed depends on the phone, adapter and cable.",
+        "mb-cbl-ut-zf97-cc"
+      ],
+      [
+        "Micro USB",
+        "For older phones or power banks with a tapered Micro USB socket, check the UT-ZF99.",
+        "mb-cbl-ut-zf99"
+      ]
+    ]
+  ],
+  "airpods-handfree": [
+    "Which earphones work with your phone?",
+    [
+      [
+        "Round headphone jack",
+        "The HL-02 plugs into a 3.5 mm socket and leaves the charging port free.",
+        "mb-hf-ut-hl02"
+      ],
+      [
+        "USB-C audio",
+        "The HL-03 uses a Type-C plug. Check your phone specifications for digital USB audio support before ordering.",
+        "mb-hf-ut-hl03"
+      ],
+      [
+        "Wireless listening",
+        "For a phone without a headphone jack, compare Bluetooth earbuds with a charging case. Check whether you need noise cancellation for calls or listening.",
+        "mb-tws-ut-1001"
+      ]
+    ]
+  ],
+  "covers-protectors": [
+    "How do I choose the right tempered glass?",
+    [
+      [
+        "Check your exact phone model",
+        "Open Settings and find the model name under About. Send the full name, including any Plus or Pro suffix, before ordering.",
+        "mb-prt-ut-usg9h"
+      ],
+      [
+        "Compare iPhone Pro and Pro Max sizes",
+        "A Pro Max screen protector can extend beyond a smaller Pro display. Confirm the generation, camera cutout and case clearance with the shop.",
+        "mb-prt-ut-usg9h-promax"
+      ]
+    ]
+  ]
+};
+const searchNames = {
+  "mb-tws-ut-1001": "UT STAR Eminence UT 1001 ANC Earbuds",
+  "mb-tws-ut-pro2": "UT STAR Mystic UT Pro 2 ANC Earbuds",
+  "mb-hf-ut-hl03": "UT STAR HL-03 Type-C Earphones",
+  "mb-hf-ut-hl02": "UT STAR HL-02 3.5mm Earphones",
+  "mb-tws-vesper-ibex-d2": "UT STAR Vesper Ibex D2 TWS Earbuds",
+  "mb-cbl-ut-zf97": "UT STAR UT-ZF97 67W Lightning Cable",
+  "mb-cbl-ut-zf97-cc": "UT STAR UT-ZF97 67W USB-C to USB-C Cable",
+  "mb-cbl-ut-zf98": "UT STAR UT-ZF98 67W USB to Type-C Cable",
+  "mb-cbl-ut-u010": "UT STAR U-010 2.4A Type-C Cable",
+  "mb-cbl-ut-zf99": "UT STAR UT-ZF99 6A Micro USB Cable",
+  "mb-cbl-ut-zf01": "UT STAR UT-ZF01 27W Type-C Cable",
+  "mb-cbl-ut-99": "UT STAR UT-99 3.4A Micro USB Cable",
+  "mb-chg-apple-40w": "Apple 40W Dynamic Power Adapter",
+  "mb-chg-apple-40w-pro": "Apple 40W Dynamic Power Adapter Pro",
+  "mb-chg-apple-40w-lite": "Apple 40W Dynamic Power Adapter Standard",
+  "mb-chg-sam-25w": "Samsung 25W USB-C PD Charger",
+  "mb-chg-ut-103": "UT STAR UT-103 35W Dual Port GaN Charger",
+  "mb-chg-ut-kit": "UT STAR Charger and Type-C Cable Kit",
+  "mb-chg-ut-45w": "UT STAR 45W Dual Port GaN Charger",
+  "mb-chg-ut-nf01": "UT STAR UT-NF01 25W GaN Charger",
+  "mb-prt-ut-usg9h": "UT STAR USG 9H Tempered Glass",
+  "mb-prt-ut-usg9h-promax": "UT STAR USG 9H Glass for iPhone Pro Max"
+};
 const seen = new Set();
 for (const p of PRODUCTS) {
   if (!/^[a-z0-9-]+$/.test(p.id) || seen.has(p.id) || !fs.existsSync(p.image) || !(p.price > 0))
@@ -34,15 +115,18 @@ for (const p of PRODUCTS) {
   if (!Object.hasOwn(guides,p.category)) throw Error('Missing category route '+categoryPath);
   const image = root + p.image;
   const price = 'Rs. ' + p.price.toLocaleString('en-US');
-  const title = esc(p.name + ' | MB Accessories Gujranwala');
-  const desc = esc(p.name + ' for ' + price + ' at MB Accessories, Farooq Center, Gujranwala. Check specifications and compatibility.');
+  const searchName = searchNames[p.id] || p.name;
+  const title = esc(searchName + ' Price in Gujranwala | MB Accessories');
+  const desc = esc(searchName + ' costs ' + price + ' at MB Accessories, Farooq Center, Gujranwala. Check device compatibility and '+(p.inStock?'order on Instagram.':'ask about restocking.'));
   // Keep comparisons useful even when a visitor enters from a product search.
   const related = PRODUCTS.filter(x => x.category === p.category && x.id !== p.id)
     .sort((a,b) => Math.abs(a.price-p.price)-Math.abs(b.price-p.price)).slice(0,3);
   const graph = {
     '@context':'https://schema.org', '@graph':[
       {'@type':'Product', '@id':url+'#product', url, name:p.name, image, sku:p.id,
-       description:p.shortDesc, offers:{'@type':'Offer',url,price:p.price,priceCurrency:'PKR',
+       description:p.shortDesc,
+       ...(p.name.startsWith('UT STAR ') ? {brand:{'@type':'Brand',name:'UT STAR'}} : {}),
+       offers:{'@type':'Offer',url,price:p.price,priceCurrency:'PKR',
        availability:'https://schema.org/'+(p.inStock?'InStock':'OutOfStock'),
        seller:{'@type':'MobilePhoneStore','@id':root+'#store',name:STORE_CONFIG.storeName}}},
       {'@type':'BreadcrumbList',itemListElement:['Home','All Products',category.name,p.name].map((name,i)=>({
@@ -50,7 +134,8 @@ for (const p of PRODUCTS) {
       }))}
     ]
   };
-  const page = head.replaceAll(originalTitle,()=>title).replaceAll(originalDesc,()=>desc)
+  const page = head.replace('property="og:type" content="website"','property="og:type" content="product"')
+    .replaceAll(originalTitle,()=>title).replaceAll(originalDesc,()=>desc)
     .replaceAll(root+'products.html',url).replaceAll(root+'assets/images/store-banner.jpg',image)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,
       () => '<script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>');
@@ -115,6 +200,9 @@ for (const [id,[name,intro]] of Object.entries(guides)) {
   const title = esc(name+' in Gujranwala | MB Accessories');
   const description = esc('Compare '+name+' from Rs. '+group[0].price.toLocaleString('en-US')+' at MB Accessories, Shop 14, Farooq Center, Gujranwala. See prices and compatibility.');
   const graph = {'@context':'https://schema.org','@type':'CollectionPage',url,name,
+    breadcrumb:{'@type':'BreadcrumbList',itemListElement:[['Home',root],['All Products',root+'products.html'],[name,url]].map(([name,item],i)=>({
+      '@type':'ListItem',name,item,position:i+1
+    }))},
     mainEntity:{'@type':'ItemList',itemListElement:group.map((p,i)=>({
       '@type':'ListItem',position:i+1,name:p.name,url:root+file(p)
     }))}};
@@ -122,6 +210,16 @@ for (const [id,[name,intro]] of Object.entries(guides)) {
     .replaceAll(root+'products.html',url)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,
       ()=>'<script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>');
+  const [question,choices] = buyingGuides[id];
+  const advice = choices.map(([heading,copy,sku]) => {
+    const product = group.find(p=>p.id===sku);
+    if(!product) throw Error('Invalid guide link: '+sku);
+    return `<article class="bg-white border border-slate-200 rounded-xl p-5">
+      <h3 class="font-bold text-slate-900">${esc(heading)}</h3>
+      <p class="text-sm text-slate-600 leading-relaxed my-2">${esc(copy)}</p>
+      <a href="${file(product)}" class="text-blue-600 font-semibold text-sm hover:underline">${esc(searchNames[sku])} &rarr;</a>
+    </article>`;
+  }).join('');
   const rows = group.map((p,i)=>`
     <li><a href="${file(p)}" class="flex gap-4 items-center bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md">
       <img src="${p.image}" alt="${esc(p.name)}" width="100" height="100" loading="${i<3?'eager':'lazy'}" class="w-20 h-24 sm:w-28 sm:h-32 object-contain rounded-lg">
@@ -139,6 +237,10 @@ for (const [id,[name,intro]] of Object.entries(guides)) {
     <a class="text-blue-600 inline-block mt-3 text-sm" href="contact.html">${esc(STORE_CONFIG.address)}</a>
     <ul class="grid md:grid-cols-2 gap-4 my-8">${rows}</ul>
     <a class="text-blue-600 font-bold" href="products.html?category=${id}">Filter and sort products &rarr;</a>
+    <section class="mt-10" aria-labelledby="comparison-guide">
+      <h2 id="comparison-guide" class="text-2xl font-bold text-slate-900 mb-4">${esc(question)}</h2>
+      <div class="grid md:grid-cols-2 gap-4">${advice}</div>
+    </section>
   </main>
   `;
   fs.writeFileSync(id+'.html',(page+content+footer).replace(/[ \t]+$/gm,''));
@@ -146,9 +248,14 @@ for (const [id,[name,intro]] of Object.entries(guides)) {
 // Omit change dates unless we have a reliable per-page modification history.
 const paths = ['', 'products.html','categories.html','contact.html','about.html','faq.html','ordering.html','privacy.html',
   ...Object.keys(guides).map(id=>id+'.html'), ...PRODUCTS.map(file)];
-const urls = paths.map(path=>'  <url><loc>'+root+path+'</loc></url>').join('\n');
+const images = new Map(PRODUCTS.map(p=>[file(p),p.image]));
+const urls = paths.map(path=>{
+  const image = images.get(path);
+  const tag = image ? '<image:image><image:loc>'+root+esc(image)+'</image:loc></image:image>' : '';
+  return '  <url><loc>'+root+path+'</loc>'+tag+'</url>';
+}).join('\n');
 fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls}
 </urlset>
 `);

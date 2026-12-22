@@ -188,7 +188,7 @@
     .studio-actions :is(span,i) {font-size:16px}
     .benefits .trust-badge-card {flex-direction:column;align-items:flex-start!important}
     section.benefits .trust-badge-card {padding:10px!important;gap:6px!important}
-    .benefits .trust-badge-card h4 {font-size:14px!important}
+    .benefits .trust-badge-card :is(h2,h4) {font-size:14px!important}
     .benefits .trust-badge-card p {font-size:11px!important}
     .departments .mb-10 a {font-size:11px!important}
     #home-categories-grid {gap:10px!important}
@@ -204,7 +204,7 @@
   html section.benefits .trust-badge-card+.trust-badge-card {
     box-shadow:inset 1px 0 #849abc45!important
   }
-  .benefits .trust-badge-card h4 {font-size:15px!important}
+  .benefits .trust-badge-card :is(h2,h4) {font-size:15px!important}
   @media(max-width:1023px) {
     html section.benefits .trust-badge-card:nth-child(odd) {box-shadow:none!important}
   }
@@ -295,7 +295,7 @@
   footer.bg-slate-950 > div > .grid + div {color:#afc3df!important}
   footer.bg-slate-950 .grid img {width:220px!important;max-width:100%!important;height:auto!important;opacity:1!important}
   footer.bg-slate-950 .grid p.text-slate-400 {color:#bdcce1!important}
-  footer.bg-slate-950 h5 {margin-bottom:12px!important}
+  footer.bg-slate-950 :is(h2,h5) {margin-bottom:12px!important}
   footer.bg-slate-950 li+li {margin-top:7px!important}
   footer.bg-slate-950 > div > .grid {padding-bottom:22px!important;gap:24px!important}
   footer.bg-slate-950 > div > .grid + div {padding-top:16px!important;gap:10px!important}

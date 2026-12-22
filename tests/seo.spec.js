@@ -127,3 +127,23 @@ test.describe('Technical & On-Page SEO Verification', () => {
     });
   }
 });
+
+test('Responsive homepage image and crawlable product guides', async ({page, request}) => {
+  await page.goto('/', {waitUntil:'domcontentloaded'});
+  await expect(page.locator('main h1')).toHaveCount(1);
+  const hero = page.locator('main .studio-photo');
+  await expect.poll(()=>hero.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+  await expect(hero).toHaveAttribute('srcset', /768w.*1536w/);
+  const xml = await (await request.get('/sitemap.xml')).text();
+  const data = await page.evaluate(()=>PRODUCTS.map(p=>p.image));
+  for(const image of data) expect(xml).toContain('<image:loc>https://www.mbaccessories.store/'+image+'</image:loc>');
+  for(const category of ['chargers-cables','airpods-handfree','covers-protectors']){
+    await page.goto('/'+category+'.html',{waitUntil:'domcontentloaded'});
+    const section = page.locator('section[aria-labelledby="comparison-guide"]');
+    await expect(section.locator('h2')).toBeVisible();
+    const links = await section.locator('a').evaluateAll(nodes=>nodes.map(a=>a.href));
+    expect(links.length).toBeGreaterThan(1);
+    for(const link of links) expect(await page.locator('main li a').evaluateAll((nodes,url)=>nodes.some(a=>a.href===url),link)).toBe(true);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  }
+});
