@@ -36,3 +36,32 @@ test('manual ads load only on selected pages and avoid floating controls',async(
   await expect(page.locator('.store-ad')).toBeVisible();
   expect(requests).toBe(4);
 });
+
+test('Verification, publisher and ad placement agree on every public page',async({request})=>{
+  const publisher = '4933513982054789';
+  const txt = await (await request.get('/ads.txt')).text();
+  expect(txt.trim()).toBe('google.com, pub-'+publisher+', DIRECT, f08c47fec0942fa0');
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for(const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)){
+    const path = new URL(match[1]).pathname;
+    const html = await (await request.get(path)).text();
+    expect(html.split('</head>')[0],path).toContain('name="google-adsense-account" content="ca-pub-'+publisher+'"');
+    const allowed = ['/','/about.html','/faq.html'].includes(path);
+    expect((html.match(/<ins class="adsbygoogle"/g)||[]).length,path).toBe(allowed?1:0);
+    if(allowed) expect(html).toContain('data-ad-client="ca-pub-'+publisher+'"');
+  }
+});
+
+test('Parts enquiries and cable comparisons lead to useful destinations',async({page})=>{
+  await page.goto('/index.html');
+  const links=page.locator('#home-categories-grid a[href*="#check-"]');
+  await expect(links).toHaveCount(6);
+  await page.locator('#home-categories-grid a[href$="#check-batteries"]').click();
+  await expect(page.locator('#check-batteries')).toBeInViewport();
+  await expect(page.locator('.part-check a[href="tel:+923044614270"]')).toHaveCount(6);
+  await expect(page.locator('#all-categories-container a[href^="#check-"]')).toHaveCount(6);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  await page.goto('/faq.html');
+  await page.getByRole('link',{name:'Check the Lightning cable'}).click();
+  await expect(page.locator('main')).toContainText('Lightning');
+});

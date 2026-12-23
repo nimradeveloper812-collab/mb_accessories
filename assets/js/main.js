@@ -400,11 +400,11 @@ function renderHomeCategories() {
     const container = document.getElementById('home-categories-grid');
     const ordered = [...CATEGORIES].sort((a,b) => departmentArt[a.id] - departmentArt[b.id]);
     container.innerHTML = ordered.map(cat => `
-        <a class="department" href="${cat.itemCount ? cat.id + '.html' : 'products.html?category=' + cat.id}">
+        <a class="department" href="${cat.itemCount ? cat.id + '.html' : 'categories.html#check-' + cat.id}">
             ${departmentImage(cat.id)}
             <div>
                 <h3>${cat.name}</h3>
-                <span>${cat.itemCount ? 'Compare prices' : 'Check availability'} <b aria-hidden="true">→</b></span>
+                <span>${cat.itemCount ? 'Compare prices' : 'How to check stock'} <b aria-hidden="true">→</b></span>
             </div>
         </a>
     `).join('');
@@ -738,7 +738,7 @@ function renderAllCategoriesPage() {
                             <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Inventory Status:</span>
                             <div class="py-2 flex items-center gap-2 text-xs text-amber-600 font-medium">
                                 <i class="fa-solid fa-clock-rotate-left text-[11px]"></i>
-                                <span>Ask on Instagram about stock and pricing</span>
+                                <span>Stock and prices confirmed on enquiry</span>
                             </div>
                         `}
                     </div>
@@ -746,9 +746,9 @@ function renderAllCategoriesPage() {
 
                 <!-- Action Button -->
                 <div class="mt-6 pt-4 border-t border-slate-100">
-                    <a href="${sampleItems.length > 0 ? cat.id + '.html' : INSTAGRAM_URL}" ${sampleItems.length === 0 ? `target="_blank" rel="noopener noreferrer"` : ''} class="w-full ${sampleItems.length > 0 ? 'bg-slate-900 group-hover:bg-blue-600' : 'instagram-btn'} text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition duration-300 shadow-sm active:scale-98">
-                        <span>${sampleItems.length > 0 ? `View All ${cat.name}` : `Inquire on Instagram`}</span>
-                        <i class="${sampleItems.length > 0 ? 'fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1' : 'fa-brands fa-instagram text-sm'} transition-transform"></i>
+                    <a href="${sampleItems.length > 0 ? cat.id + '.html' : '#check-' + cat.id}" class="w-full ${sampleItems.length > 0 ? 'bg-slate-900 group-hover:bg-blue-600' : 'instagram-btn'} text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition duration-300 shadow-sm active:scale-98">
+                        <span>${sampleItems.length > 0 ? `View All ${cat.name}` : `How to check stock`}</span>
+                        <i class="${sampleItems.length > 0 ? 'fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1' : 'fa-solid fa-arrow-down text-sm'} transition-transform"></i>
                     </a>
                 </div>
             </div>

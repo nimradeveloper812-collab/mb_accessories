@@ -183,7 +183,7 @@ for (const [path,id] of [['index.html','home-categories-grid'],['categories.html
   const close = html.indexOf('</div>',open);
   if(start<0 || open<0 || close<0) throw Error('Missing category grid in '+path);
   const cards = CATEGORIES.map(c=>{
-    const target = c.itemCount ? c.id+'.html' : 'products.html?category='+c.id;
+    const target = c.itemCount ? c.id+'.html' : 'categories.html#check-'+c.id;
     return `<a class="block p-5 rounded-xl bg-white border border-slate-200" href="${target}"><strong>${esc(c.name)}</strong><span class="block text-sm mt-2">${esc(c.description)}</span></a>`;
   });
   fs.writeFileSync(path,html.slice(0,open+1)+'\n                '+cards.join('\n                ')+'\n            '+html.slice(close));

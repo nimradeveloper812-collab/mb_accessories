@@ -357,3 +357,8 @@
 @media(max-width:767px) {
   .footer-in-view :is(#floating-instagram,#back-to-top) { visibility:hidden!important; }
 }
+
+.part-check { scroll-margin-top: 130px; }
+.part-check:target { outline: 2px solid #3779e7; outline-offset: 3px; }
+.dark .part-check p { color: #d5dfef !important; }
+.dark .part-check a { color: #96c6ff !important; }

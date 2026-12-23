@@ -19,7 +19,7 @@ if (placement && location.hostname === 'www.mbaccessories.store' && adsAllowed()
         // Keep fixed contact and scroll buttons clear of the advertisement.
         new IntersectionObserver(([entry]) => {
             document.body.classList.toggle('ad-near-controls', entry.isIntersecting);
-        }).observe(placement);
+        }, { rootMargin: '96px 0px' }).observe(placement);
         (window.adsbygoogle = window.adsbygoogle || []).push({});
     };
     document.head.append(loader);
